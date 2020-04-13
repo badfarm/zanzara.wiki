@@ -13,6 +13,6 @@ $bot->onCommand('start', function (Context $ctx) {
     $ctx->sendMessage($chatId, "Hello $username");
 });
 ```
-Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on #Update types.
+Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Update-types).
 
-Here the complete list of #Telegram Api methods.
+Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods).
