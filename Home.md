@@ -1,13 +1,13 @@
 Welcome, here you can find the complete documentation about ```Zanzara Framework```.
 
 It is so structured:
-* [Get started](https://github.com/bohzio/zanzara/wiki/Documentation#get-started)
-* [Update types](https://github.com/bohzio/zanzara/wiki/Documentation#update-types)
-* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Documentation#telegram-api-methods)
-* [Middleware](https://github.com/bohzio/zanzara/wiki/Documentation#middleware)
-* [Conversations](https://github.com/bohzio/zanzara/wiki/Documentation#conversations)
-* [Error Handling](https://github.com/bohzio/zanzara/wiki/Documentation#error-handling)
-* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki/Documentation#polling-or-webhook)
+* [Get started](https://github.com/bohzio/zanzara/wiki/Home#get-started)
+* [Update types](https://github.com/bohzio/zanzara/wiki/Home#update-types)
+* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Home#telegram-api-methods)
+* [Middleware](https://github.com/bohzio/zanzara/wiki/Home#middleware)
+* [Conversations](https://github.com/bohzio/zanzara/wiki/Home#conversations)
+* [Error Handling](https://github.com/bohzio/zanzara/wiki/Home#error-handling)
+* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki/Home#polling-or-webhook)
 
 You can navigate with the right sidebar.
 
@@ -43,9 +43,9 @@ We retrieved the message through ```$ctx->getMessage()```. You get further info 
 * ```$ctx->getEffectiveUser(): User```
 * ```$ctx->getEffectiveChat(): Chat```
 
-Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Documentation#update-types).
+Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Home#update-types).
 
-Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Documentation#telegram-api-methods).
+Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Home#telegram-api-methods).
 
 ### Update types
 Here the hook methods for Telegram updates based on the type:
