@@ -2,9 +2,10 @@ You process Telegram updates by defining callbacks that reply to a specific upda
 accept one parameter of type ```Context```. The context contains both the Update received from Telegram and the methods
 that allow you to interact with Telegram Api. In the following example we reply to a _/start_ command by sending a welcome
 message using the username retrieved from the update object:
+### Test
 ```php
 <?php
-### Test
+
 $bot = new Zanzara($_ENV['BOT_KEY']);
 
 $bot->onCommand('start', function (Context $ctx) {
