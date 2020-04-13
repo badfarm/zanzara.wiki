@@ -1,6 +1,6 @@
 Welcome, here you can find the complete documentation about ```Zanzara Framework```.
 
-These are the wiki pages that you can find in side bar as well:
+These are the wiki pages that you can find in the side bar as well:
 * [Get started](https://github.com/bohzio/zanzara/wiki/Get-started)
 * [Update types](https://github.com/bohzio/zanzara/wiki/Update-types)
 * [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods)
