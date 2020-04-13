@@ -1,13 +1,13 @@
 Welcome, here you can find the complete documentation about ```Zanzara Framework```.
 
 It is so structured:
-* [Get started](https://github.com/bohzio/zanzara/wiki/Get-started)
-* [Update types](https://github.com/bohzio/zanzara/wiki/Update-types)
-* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods)
-* [Middleware](https://github.com/bohzio/zanzara/wiki/Middleware)
-* [Conversations](https://github.com/bohzio/zanzara/wiki/Conversations)
-* [Error Handling](https://github.com/bohzio/zanzara/wiki/Error-Handling)
-* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki/Polling-or-Webhook)
+* [Get started](https://github.com/bohzio/zanzara/wiki/Documentation#get-started)
+* [Update types](https://github.com/bohzio/zanzara/wiki/Documentation#update-types)
+* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Documentation#telegram-api-methods)
+* [Middleware](https://github.com/bohzio/zanzara/wiki/Documentation#middleware)
+* [Conversations](https://github.com/bohzio/zanzara/wiki/Documentation#conversations)
+* [Error Handling](https://github.com/bohzio/zanzara/wiki/Documentation#error-handling)
+* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki/Documentation#polling-or-webhook)
 
 You can navigate with the right sidebar.
 
