@@ -43,9 +43,9 @@ We retrieved the message through ```$ctx->getMessage()```. You get further info 
 * ```$ctx->getEffectiveUser(): User```
 * ```$ctx->getEffectiveChat(): Chat```
 
-Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Update-types).
+Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Documentation#update-types).
 
-Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods).
+Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Documentation#telegram-api-methods).
 
 ### Update types
 Here the hook methods for Telegram updates based on the type:
