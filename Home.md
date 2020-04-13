@@ -1,13 +1,13 @@
 Welcome, here you can find the complete documentation about ```Zanzara Framework```.
 
 It is so structured:
-* [Get started](https://github.com/bohzio/zanzara/wiki/Home#get-started)
-* [Update types](https://github.com/bohzio/zanzara/wiki/Home#update-types)
-* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Home#telegram-api-methods)
-* [Middleware](https://github.com/bohzio/zanzara/wiki/Home#middleware)
-* [Conversations](https://github.com/bohzio/zanzara/wiki/Home#conversations)
-* [Error Handling](https://github.com/bohzio/zanzara/wiki/Home#error-handling)
-* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki/Home#polling-or-webhook)
+* [Get started](https://github.com/bohzio/zanzara/wiki#get-started)
+* [Update types](https://github.com/bohzio/zanzara/wiki#update-types)
+* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods)
+* [Middleware](https://github.com/bohzio/zanzara/wiki#middleware)
+* [Conversations](https://github.com/bohzio/zanzara/wiki#conversations)
+* [Error Handling](https://github.com/bohzio/zanzara/wiki#error-handling)
+* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki#polling-or-webhook)
 
 You can navigate with the right sidebar.
 
@@ -43,9 +43,9 @@ We retrieved the message through ```$ctx->getMessage()```. You get further info 
 * ```$ctx->getEffectiveUser(): User```
 * ```$ctx->getEffectiveChat(): Chat```
 
-Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Home#update-types).
+Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki#update-types).
 
-Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Home#telegram-api-methods).
+Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods).
 
 ### Update types
 Here the hook methods for Telegram updates based on the type:
