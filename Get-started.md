@@ -1,4 +1,3 @@
-### Get started
 You process Telegram updates by defining callbacks that reply to a specific update type. Your callback must always
 accept one parameter of type ```Context```. The context contains both the Update received from Telegram and the methods
 that allow you to interact with Telegram Api. In the following example we reply to a _/start_ command by sending a welcome
