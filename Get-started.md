@@ -13,6 +13,22 @@ $bot->onCommand('start', function (Context $ctx) {
     $ctx->sendMessage($chatId, "Hello $username");
 });
 ```
+We retrieved the message through ```$ctx->getMessage()```. You get further info about the update with the following methods:
+* ```$ctx->getUpdateId(): int```
+* ```$ctx->getMessage(): Message```
+* ```$ctx->getEditedMessage(): EditedMessage```
+* ```$ctx->getChannelPost():ChannelPost```
+* ```$ctx->getEditedChannelPost(): EditedChannelPost```
+* ```$ctx->getInlineQuery(): InlineQuery```
+* ```$ctx->getChosenInlineResult(): ChosenInlineResult```
+* ```$ctx->getCallbackQuery(): CallbackQuery```
+* ```$ctx->getShippingQuery(): ShippingQuery```
+* ```$ctx->getPreCheckoutQuery(): PreCheckoutQuery```
+* ```$ctx->getPoll(): Poll```
+* ```$ctx->getPollAnswer(): PollAnswer```
+* ```$ctx->getEffectiveUser(): User```
+* ```$ctx->getEffectiveChat(): Chat```
+
 Besides ```onCommand()``` there are other hooks for Telegram updates, you can find the complete list on [Update types](https://github.com/bohzio/zanzara/wiki/Update-types).
 
 Here the complete list of [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods).
