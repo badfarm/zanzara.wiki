@@ -4,7 +4,7 @@ that allow you to interact with Telegram Api. In the following example we reply 
 message using the username retrieved from the update object:
 ```php
 <?php
-
+### Test
 $bot = new Zanzara($_ENV['BOT_KEY']);
 
 $bot->onCommand('start', function (Context $ctx) {
