@@ -1,4 +1,4 @@
-* [Get started](https://github.com/bohzio/zanzara/wiki/Get-started)
+* [Get started](https://github.com/bohzio/zanzara/wiki/Get-started#test)
 * [Update types](https://github.com/bohzio/zanzara/wiki/Update-types)
 * [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods)
 * [Middleware](https://github.com/bohzio/zanzara/wiki/Middleware)
