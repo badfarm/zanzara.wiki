@@ -104,6 +104,7 @@ $bot->onCommand('start', function (Context $ctx) {
 
 $bot->run();
 ```
+Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share data between middleware.
 
 ### Conversations
 Conversations
