@@ -3,6 +3,8 @@ is processed. With Zanzara middleware are implemented as classes that implement 
 a ```handle(Context $ctx, $next)``` method. Here an example:
 
 ```php
+<?php
+
 class AuthMiddleware implements MiddlewareInterface
 {
 
@@ -21,7 +23,7 @@ To use it:
 ```php
 <?php
 
-$bot = new Zanzara('token');
+$bot = new Zanzara($_ENV['BOT_KEY']);
 
 $bot->onCommand('start', function (Context $ctx) {
 
