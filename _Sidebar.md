@@ -1,3 +1,4 @@
+* [Home](https://github.com/bohzio/zanzara/wiki/Home)
 * [Get started](https://github.com/bohzio/zanzara/wiki/Get-started)
 * [Update object](https://github.com/bohzio/zanzara/wiki/Update-object)
 * [Update listeners](https://github.com/bohzio/zanzara/wiki/Update-listeners)
