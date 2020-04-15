@@ -41,7 +41,7 @@ $bot->onCommand('start', function (Context $ctx) {
 For other listeners (callback queries, inline queries, etc.) see [Update listeners](https://github.com/bohzio/zanzara/wiki/Update-listeners).
 
 ### The Context object
-As you have seen, each listener methods takes a ```callback``` function as parameter. The callback must always
+As you have seen, each listener method takes a ```callback``` function as parameter. The callback must always
 accept one parameter of type ```Context```. The Context contains both the ```Update``` received from Telegram and the methods that allow you to interact with the ```Telegram Api```. Here some examples:
 ```php
 <?php
