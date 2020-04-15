@@ -14,8 +14,8 @@ $bot->onCommand('start', function (Context $ctx) {
     $ctx->sendMessage($chatId, "Hello $username");
 });
 ```
-Further info on [Update object]().
+Further info on [Update object](https://github.com/bohzio/zanzara/wiki/Update-object).
 
-Further info on [Update listeners]().
+Further info on [Update listeners](https://github.com/bohzio/zanzara/wiki/Update-listeners).
 
-Further info on [Telegram Api methods]().
+Further info on [Telegram Api methods](https://github.com/bohzio/zanzara/wiki/Telegram-Api-methods).
