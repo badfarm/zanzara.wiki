@@ -3,7 +3,7 @@ You interact with Telegram Api either through the ```Context``` object or the ``
 
 Since Zanzara is based on [ReactPHP]() the http requests are made with an asynchronous [http client]().
 
-Each method returns a ```PromiseInterface```. In case of success the promise returns the object declared as return type
+Each method returns a ```PromiseInterface```. On success the promise returns the object declared as return type
 of the method, an ```ErrorResponse``` otherwise. Here an example with ```sendMessage()```:
 ```php
 <?php
