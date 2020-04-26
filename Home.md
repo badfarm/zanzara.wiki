@@ -63,7 +63,7 @@ $bot->run();
 Asynchronous http requests are just one feature that [ReactPHP]() brings to the table. With its event-driven
 non-blocking I/O model ReactPHP can drastically boost your bot performance.
 
-#### Middleware
+#### Middleware chain
 Usually web applications delegate operations like authorization and internalization checks to ```middleware```. 
 [ExpressJS](https://expressjs.com/en/guide/using-middleware.html) provides it,
 [Laravel](https://laravel.com/docs/7.x/middleware) provides it, ```Zanzara``` provides it. Here a simple example:
