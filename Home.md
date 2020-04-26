@@ -1,5 +1,4 @@
-# Documentation
-The doc is so organized:
+Sections:
 * [Why Zanzara?]()
 * [Get started]()
 * [Update listeners](todo)
@@ -10,10 +9,9 @@ The doc is so organized:
 * [Bulk messaging](todo)
 * [Error Handling](todo)
 * [Polling or Webhook](todo)
-* [Where is the ReactPHP loop?](todo)
-* [Contact us](todo)
+* [FAQ](todo)
 
-## Why Zanzara?
+# Why Zanzara?
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
 
 #### Easy
@@ -22,6 +20,9 @@ environment set up ```as soon as possible```. Unlike other libraries that requir
 up with webhooks/https-server/cron-job, you can copy-paste the following snippet and it just works:
 ```php
 <?php
+
+use Zanzara\Zanzara;
+use Zanzara\Context;
 
 require __DIR__ . '/../autoload.php';
 
@@ -43,8 +44,6 @@ get the result with a React promise. For example:
 ```php
 <?php
 
-require __DIR__ . '/../autoload.php';
-
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand("start", function (Context $ctx) {
@@ -61,7 +60,8 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-More on [Telegram Api methods](todo) section.
+Asynchronous http requests are just one feature that [ReactPHP]() brings to the table. With its event-driven
+non-blocking I/O model ReactPHP can drastically boost your bot performance.
 
 #### Middleware
 Usually web applications delegate operations like authorization and internalization checks to ```middleware```. 
@@ -69,8 +69,6 @@ Usually web applications delegate operations like authorization and internalizat
 [Laravel](https://laravel.com/docs/7.x/middleware) provides it, ```Zanzara``` provides it. Here a simple example:
 ```php
 <?php
-
-require __DIR__ . '/../autoload.php';
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
@@ -89,13 +87,11 @@ $bot->run();
 More on [Middleware](todo) section.
 
 #### No more 429 annoying errors
-Have you ever got a ```429``` error from Telegram? It happens when you send ```too many messages``` to one or more chats. The
-official Telegram [documentation](todo) encourage you to spread notifications over longer intervals. We do it for you, just
-use ```sendBulkMessage``` method:
+Have you ever got a ```429``` error from Telegram? It happens when you send ```too many messages``` to one or more
+chats. The official Telegram [documentation](todo) encourage you to spread notifications over longer intervals. We do
+it for you, just use the ```sendBulkMessage``` method:
 ```php
 <?php
-
-require __DIR__ . '/../autoload.php';
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
@@ -111,10 +107,7 @@ More on [Bulk messaging](todo) section.
 #### Step by step messages (conversations)
 More on [Conversations](todo) section.
 
-#### It's built on top of ReactPHP
-Last but not least, you can take advantage of all [ReactPHP](https://reactphp.org/) features.
-
-## Get started
+# Get started
 #### What is Zanzara?
 Zanzara is a framework to build asynchronous Telegram bots in PHP.
 We suppose you're already familiar with [Telegram](https://core.telegram.org/bots) bots, PHP,
@@ -127,7 +120,7 @@ Just make sure to have PHP (>= 7.0) and [Composer](https://getcomposer.org/) ins
 > [documentation](https://core.telegram.org/bots#creating-a-new-bot) before continuing.
 
 #### Installation
-You install Zanzara through ```Composer``` as follows:
+You install Zanzara through ```composer``` as follows:
 ```
 composer require bohzio/zanzara
 ```
@@ -153,8 +146,6 @@ For example, to listen for the ```/start``` command:
 ```php
 <?php
 
-require __DIR__ . '/../autoload.php';
-
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
@@ -171,23 +162,20 @@ methods that allow you to interact with the ```Telegram Api```. Here some exampl
 ```php
 <?php
 
-require __DIR__ . '/../bootstrap.php';
-
-$bot = new Zanzara($_ENV['BOT_KEY']);
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
     $userId = $ctx->getMessage()->getFrom()->getId();
-    $chatId = $ctx->getEffectiveChat()->getId();
 
     $ctx->getUserProfilePhotos($userId);
-    $ctx->sendMessage($chatId, 'I have just stolen your profile photos!');
+    $ctx->sendMessage('I have just stolen your profile photos!');
 });
 
 $bot->onCbQuery(function (Context $ctx) {
     $callbackQuery = $ctx->getCallbackQuery();
 
     if ($callbackQuery->getData() === '1') {
-        $ctx->sendInvoice($ctx->getEffectiveChat()->getId(), '1 Pepperoni Pizza', $_ENV['PROVIDER_TOKEN']);
+        $ctx->sendInvoice('1 Pepperoni Pizza', $_ENV['PROVIDER_TOKEN']);
     }
     $ctx->answerCallbackQuery($callbackQuery->getId());
 });
@@ -202,43 +190,69 @@ $bot->run();
 ```
 If everything is ok you should see such a ```Zanzara is listening...``` message.
 
-## Update listeners
+# Update listeners
 Here the listener methods for Telegram updates based on the type:
-* ```$bot->onCommand($command, $callback)``` Replies to a command
-* ```$bot->onText($text, $callback)``` Replies to a message based on its text
-* ```$bot->onMessage($callback)``` Replies to a generic message
-* ```$bot->onReplyToMessage($callback)``` Replies to a message that is a reply of another message
-* ```$bot->onEditedMessage($callback)``` Replies to an edited message
-* ```$bot->onCbQueryText($text, $callback)``` Replies to a callback query based on the text of the message
-* ```$bot->onCbQuery($callback)``` Replies to a generic callback query
-* ```$bot->onShippingQuery($callback)``` Replies to a shipping query
-* ```$bot->onPreCheckoutQuery($callback)``` Replies to a pre checkout query
-* ```$bot->onConversation($callback)```
-* ```$bot->onSuccessfulPayment($callback)``` Replies to a successful payment
-* ```$bot->onPassportData($callback)``` Replies to a passport data message
-* ```$bot->onInlineQuery($callback)``` Replies to an inline query
-* ```$bot->onChosenInlineResult($callback)``` Replies to a chosen inline result
-* ```$bot->onChannelPost($callback)``` Replies to a channel post
-* ```$bot->onEditedChannelPost($callback)``` Replies to an edited channel post
-* ```$bot->onUpdate($callback)``` Replies to a generic update
 
-## Update object
+| Method | Parameters | Description |
+| --- | --- | --- |
+| onCommand | ```$command```: string<br>```$callback```: callable | Listen for the specified command |
+| onText | ```$text```: string<br>```$callback```: callable | Listen for a message with the specified text |
+| onMessage | ```$callback```: callable | Listen for a generic message |
+| onReplyToMessage | ```$callback```: callable | Listen for a message that is a reply of another message |
+| onEditedMessage | ```$callback```: callable | Listen for an edited message |
+| onCbQueryText | ```$text```: string<br>```$callback```: callable | Listen for a callback query with the specified message text |
+| onCbQuery | ```$callback```: callable | Listen for a generic callback query |
+| onShippingQuery | ```$callback```: callable | Listener for a shipping query |
+| onPreCheckoutQuery | ```$callback```: callable | Listen for a pre checkout query |
+| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](todo) section |
+| onSuccessfulPayment | ```$callback```: callable | Listen for a successful payment |
+| onPassportData | ```$callback```: callable | Listen for a passport data message |
+| onInlineQuery | ```$callback```: callable | Listen for an inline query |
+| onChosenInlineResult | ```$callback```: callable | Listen for a chosen inline result |
+| onChannelPost | ```$callback```: callable | Listen for a channel post |
+| onEditedChannelPost | ```$callback```: callable | Listen for an edited channel post |
+| onUpdate | ```$callback```: callable | Listen for a generic update |
+
+Methods that take just a callable as parameter can be called more than once and ```every callback``` will be executed.  
+Moreover, listener methods are not exclusive, so for example:
+
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand("start", function (Context $ctx) {
+
+});
+
+$bot->onUpdate(function (Context $ctx) {
+
+});
+
+$bot->run();
+```
+In this case both ```onCommand``` and ```onUpdate``` callbacks will be executed.
+
+# Update object
 You access the Update object with ```$ctx->getUpdate()```. To make your code less cumbersome you can use the following 
 ```Context```'s shortcut methods:
-* ```$ctx->getUpdateId(): int```
-* ```$ctx->getMessage(): Message```
-* ```$ctx->getEditedMessage(): EditedMessage```
-* ```$ctx->getChannelPost(): ChannelPost```
-* ```$ctx->getEditedChannelPost(): EditedChannelPost```
-* ```$ctx->getInlineQuery(): InlineQuery```
-* ```$ctx->getChosenInlineResult(): ChosenInlineResult```
-* ```$ctx->getCallbackQuery(): CallbackQuery```
-* ```$ctx->getShippingQuery(): ShippingQuery```
-* ```$ctx->getPreCheckoutQuery(): PreCheckoutQuery```
-* ```$ctx->getPoll(): Poll```
-* ```$ctx->getPollAnswer(): PollAnswer```
-* ```$ctx->getEffectiveUser(): User```
-* ```$ctx->getEffectiveChat(): Chat```
+
+| Method | Return type |
+| --- | --- |
+| getUpdateId | int |
+| getMessage | Zanzara\Telegram\Type\Message |
+| getEditedMessage | Zanzara\Telegram\Type\EditedMessage |
+| getChannelPost | Zanzara\Telegram\Type\ChannelPost |
+| getEditedChannelPost | Zanzara\Telegram\Type\EditedChannelPost |
+| getInlineQuery | Zanzara\Telegram\Type\InlineQuery |
+| getChosenInlineResult | Zanzara\Telegram\Type\ChosenInlineResult |
+| getCallbackQuery | Zanzara\Telegram\Type\CallbackQuery |
+| getShippingQuery | Zanzara\Telegram\Type\Shipping\ShippingQuery |
+| getPreCheckoutQuery | Zanzara\Telegram\Type\Shipping\PreCheckoutQuery |
+| getPoll | Zanzara\Telegram\Type\Poll\Poll |
+| getPollAnswer | Zanzara\Telegram\Type\Poll\PollAnswer |
+| getEffectiveUser | Zanzara\Telegram\Type\User |
+| getEffectiveChat | Zanzara\Telegram\Type\Chat |
 
 > Note: ```$ctx->getEffectiveChat()``` and ```$ctx->getEffectiveUser()``` allow to get user info regardless of the 
 > update type. For example if the Update is a ```Message``` the getEffectiveUser() method will return the same value
@@ -249,7 +263,7 @@ All Update objects contain PHPDoc with the same info you find on the official
 [Telegram Bot Api](https://core.telegram.org/bots/api#update), so you can avoid to jump between code and website any
 time you need info about the api.
 
-## Telegram Api methods
+# Telegram Api methods
 You interact with Telegram Api either through the ```Context``` object or the ```Telegram``` object provided by
 ```$bot->getTelegram()```.
 
@@ -260,13 +274,11 @@ of the method, an ```ErrorResponse``` otherwise. Here an example with ```sendMes
 ```php
 <?php
 
-$bot = new Zanzara($_ENV['BOT_KEY']);
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
-    $chatId = $ctx->getEffectiveChat()->getId();
-
-    // doc says: "Use this method to send text messages. On success, the sent Message is returned."
-    $ctx->sendMessage($chatId, 'Hello')->then(
+    // doc says: "Use this method to send text messages. On success, the sent @see Message is returned."
+    $ctx->sendMessage('Hello')->then(
         function (Message $message) {
             // success
         },
@@ -277,25 +289,66 @@ $bot->onCommand('start', function (Context $ctx) {
     );
 });
 ```
-> Note: each method takes the required parameters followed by a param ```array $opt``` which allows you to specify
-> optional parameters.
+As you have seen we didn't specify a ```chat_id``` when calling ```$ctx->sendMessage('Hello')```. That's because
+by default each method that requires a chat_id takes it from the Context's update. If you really want to send a message
+to a different chat_id just specify it in the ```$opt``` array param:
+```php
+<?php
 
-Here the complete method list:
-* ```sendMessage(int $chat_id, string $text, ?array $opt = [])``` Use this method to send text messages. On success, 
-the sent Message is returned. More on https://core.telegram.org/bots/api#sendmessage
-* ```sendMessage(int $chat_id, string $text, ?array $opt = [])``` Use this method to send text messages. On success, 
-the sent Message is returned. More on https://core.telegram.org/bots/api#sendmessage
-* ```sendMessage(int $chat_id, string $text, ?array $opt = [])``` Use this method to send text messages. On success, 
-the sent Message is returned. More on https://core.telegram.org/bots/api#sendmessage
-* ```sendMessage(int $chat_id, string $text, ?array $opt = [])``` Use this method to send text messages. On success, 
-the sent Message is returned. More on https://core.telegram.org/bots/api#sendmessage
-* ```sendMessage(int $chat_id, string $text, ?array $opt = [])``` Use this method to send text messages. On success, 
-the sent Message is returned. More on https://core.telegram.org/bots/api#sendmessage
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
-## Middleware
+$bot->onCommand('start', function (Context $ctx) {
+    $chatId = // ... read it from wherever
+    $ctx->sendMessage('Hello', ['chat_id' => $chatId]);
+});
+```
+Again, each method takes the required parameters followed by a param ```array $opt``` which allows you to specify
+optional parameters. Here an example:
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', function (Context $ctx) {
+    $ctx->sendMessage('Hello', ['reply_markup' => ['force_reply' => true]]);
+});
+```
+#### Parse mode
+With Zanzara you can specify a generic ```parse_mode``` that applies to all Telegram Api methods:
+```php
+<?php
+
+$config = new Config();
+$config->setParseMode(Config::PARSE_MODE_HTML);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+```
+
+#### Complete method list:
+For the complete method list just check the
+[TelegramTrait](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/TelegramTrait.php) class.
+
+
+# Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
-is processed. With Zanzara middleware are implemented as classes that implement a ```MiddlewareInterface``` which defines
-a ```handle(Context $ctx, $next)``` method. Here an example:
+is processed. With Zanzara middleware can be implemented either as ```callable```:
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$m = function(Context $ctx, $next) {
+    // do something before
+    $next($ctx);
+    // do something after
+};
+
+$bot->onCommand("start", function (Context $ctx) {
+    $ctx->sendMessage('Hello');
+})->middleware($m);
+
+$bot->run();
+```
+or classes that implement a ```MiddlewareInterface``` which defines a ```handle(Context $ctx, $next)``` method:
 
 ```php
 <?php
@@ -311,14 +364,8 @@ class AuthMiddleware implements MiddlewareInterface
     }
 
 }
-```
 
-To use it:
-
-```php
-<?php
-
-$bot = new Zanzara($_ENV['BOT_KEY']);
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
 
@@ -328,29 +375,151 @@ $bot->onCommand('start', function (Context $ctx) {
 
 $bot->run();
 ```
+In the above examples middleware are specific for a listener callback. You can make a middleware generic for every
+callback calling the ```middleware()``` method on ```Zanzara``` class:
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$m = function(Context $ctx, $next) {
+    // do something before
+    $next($ctx);
+    // do something after
+};
+
+$bot->middleware($m);
+```
 Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share data between middleware.
 
-## Conversations
+# Conversations
 
-## Bulk messaging
+# Bulk messaging
+Telegram doesn't provide a way to send bulk notifications and if you try to send too many messages in a short amount
+of time your requests could be rejected with a 429 error code. As
+[Telegram](https://core.telegram.org/bots/faq#broadcasting-to-users) suggests, you should spread messages over a longer
+interval. ```Zanzara``` takes care of that, just call the ```sendBulkMessage()``` method on the **Context** object:
+```php
+<?php
 
-## Error Handling
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
-## Polling or Webhook
-By default Zanzara starts in polling mode. It is the best choice for development and simpler Telegram bots since
-it does not require a web server with https enabled. You can switch to webhook mode just with one configuration
-parameter:
+$bot->onCommand("start", function (Context $ctx) {
+    $chatIds = []; // ... read users from database
+    $ctx->sendBulkMessage($chatIds, 'A new notification for you', ['parse_mode' => 'HTML']);
+});
 
+$bot->run();
+```
+Under the hood Zanzara sends the messages with an interval of ```two seconds``` between them. You can configure the interval
+with ```Config``` class:
+```php
+<?php
+
+$config = new Config();
+$config->setBulkMessageInterval(3.5);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+```
+
+# Error Handling
+```Zanzara``` makes all the possible to keep your bot running. So if an ```exception``` occurs the framework catches and
+logs it without stopping the process. But where are errors logged? Both in console and in your log files. In fact,
+we strongly encourage you to provide a ```PSR-3``` Logger implementation to Zanzara's constructor: 
+```php
+<?php
+
+$logger = // your logger.
+
+$bot = new Zanzara($_ENV['BOT_KEY'], new Config(), $logger);
+
+$bot->run();
+```
+> Note: your logger implementation should be asynchronous in order to avoid blocking filesystem operation. More on
+> [ReactPHP](https://github.com/reactphp/reactphp/wiki/Users#logging) official documentation.
+
+# Polling or Webhook
+#### Polling
+By default Zanzara starts in ```polling``` mode. It is the best choice for development and simpler Telegram bots since
+it does not require a web server with https enabled.  
+
+#### Webhook with ReactPHP http server
+If you want to switch to ```webhook``` mode you need to setup an http server. ReactPHP comes with a built-in
+[http server](https://github.com/reactphp/http). If you would like to use it:
+```php
+<?php
+
+$config = new Config();
+$config->setUpdateMode(Config::REACTPHP_WEBHOOK_MODE);
+$config->setServerUri(8080);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+
+$bot->run();
+```
+This way you have a http server listening for Telegram updates on ```localhost:8080```. Telegram requires your webhook
+to be exposed under ```https``` protocol. To try webhook mode locally you can use something like
+[ngrok](https://ngrok.com/) in order to expose your local webserver to the internet. For ```production``` setup we
+suggest you to follow [ReactPHP](https://github.com/reactphp/http) and [Telegram](https://core.telegram.org/bots/webhooks)
+guides.  
+Before you actually start to receive updates you need to [set your bot's webhook](todo).
+
+#### Webhook with other http servers
+To use Zanzara with other http server, such as Apache or NGINX:
 ```php
 <?php
 
 $config = new Config();
 $config->setUpdateMode(Config::WEBHOOK_MODE);
-$bot = new Zanzara($_ENV['BOT_KEY'], $config);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+
+$bot->run();
 ```
-This way Zanzara will start a ReactPHP [http server](https://github.com/reactphp/http) on port 8080. Of course, before
-you effectively start to receive updates you need to set the webhook url. You can set it with this script bla bla
+Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.  
+Before you actually start to receive updates you need to [set your bot's webhook](todo).
 
-## Where is the ReactPHP loop?
+#### Set webhook
+We prepared a snippet to set the webhook. Assuming that you placed your ```hook.php``` script in the root of your
+webserver:
+```php
+<?php
 
-## Contact us
+use Zanzara\Telegram\Type\Response\ErrorResponse;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../autoload.php';
+
+$bot = new Zanzara($_ENV['BOT_KEY']);
+$telegram = $bot->getTelegram();
+
+$telegram->setWebhook('https://mydomain.com/hook.php')->then(
+    function ($true) {
+        echo 'Webhook set successfully';
+    },
+    function (ErrorResponse $error) {
+        echo $error;
+    }
+);
+
+$bot->getLoop()->run();
+```
+As suggested by [Telegram](https://core.telegram.org/bots/api#setwebhook) to make sure your webhook can be called only
+by Telegram servers, you can include your bot's token in the webhook url:
+```php
+$telegram->setWebhook('https://mydomain.com/hook.php/<token>')
+```
+Zanzara will take care of the token check, just enable it:
+```php
+<?php
+
+$config = new Config();
+$config->setUpdateMode(Config::WEBHOOK_MODE); // or Config::REACTPHP_WEBHOOK_MODE
+$config->setWebhookTokenCheck(true);
+
+$bot = new Zanzara($_ENV['BOT_KEY']);
+
+$bot->run();
+```
+
+# FAQ
+#### Where is the ReactPHP loop?
+The [ReactPHP](https://reactphp.org/) loop is already managed by the Framework. You don't need to create and run it.
+If you really want to access the loop just call the ```$bot->getLoop()``` method.  
