@@ -84,12 +84,12 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-More on [Middleware](todo) section.
+More on [Middleware](https://github.com/bohzio/zanzara/wiki#middleware) section.
 
 #### No more 429 annoying errors
 Have you ever got a ```429``` error from Telegram? It happens when you send ```too many messages``` to one or more
-chats. The official Telegram [documentation](todo) encourage you to spread notifications over longer intervals. We do
-it for you, just use the ```sendBulkMessage``` method:
+chats. The official Telegram [documentation](https://core.telegram.org/bots/faq#broadcasting-to-users) encourage you to
+spread notifications over longer intervals. We do it for you, just use the ```sendBulkMessage``` method:
 ```php
 <?php
 
@@ -102,10 +102,10 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-More on [Bulk messaging](todo) section.
+More on [Bulk messaging](https://github.com/bohzio/zanzara/wiki#bulk-messaging) section.
 
 #### Step by step messages (conversations)
-More on [Conversations](todo) section.
+More on [Conversations](https://github.com/bohzio/zanzara/wiki#conversations) section.
 
 # Get started
 #### What is Zanzara?
@@ -138,7 +138,7 @@ Its constructor takes one mandatory parameter: your bot ```token```. We strongly
 ```.env``` file and include it through [dotenv](https://github.com/vlucas/phpdotenv) libraries. We will discuss other
 parameters along the next sections.
 > Note: by default Zanzara starts in [polling](https://core.telegram.org/bots/api#getupdates) mode. This should be the way to go for development environment and
-> simpler bots. To use webhook mode see [Polling or Webhook](todo).
+> simpler bots. To use webhook mode see [Polling or Webhook](https://github.com/bohzio/zanzara/wiki#polling-or-webhook).
 
 #### Listen for updates
 Next thing to do is to tell the Framework that we want to listen for Telegram updates.  
@@ -153,7 +153,7 @@ $bot->onCommand('start', function (Context $ctx) {
 });
 ```
 
-You can find the complete list of listener methods in [Update listeners](todo) section.
+You can find the complete list of listener methods in [Update listeners](https://github.com/bohzio/zanzara/wiki#update-listeners) section.
 
 #### The Context object
 As you have seen, each listener method takes a ```callback``` function as parameter. The callback must always
@@ -180,8 +180,8 @@ $bot->onCbQuery(function (Context $ctx) {
     $ctx->answerCallbackQuery($callbackQuery->getId());
 });
 ```
-For further info see [Update object](todo) and
-[Telegram Api methods](todo).
+For further info see [Update object](https://github.com/bohzio/zanzara/wiki#update-object) and
+[Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods).
 
 #### Run
 After having defined the listeners just run your bot:
@@ -204,7 +204,7 @@ Here the listener methods for Telegram updates based on the type:
 | onCbQuery | ```$callback```: callable | Listen for a generic callback query |
 | onShippingQuery | ```$callback```: callable | Listener for a shipping query |
 | onPreCheckoutQuery | ```$callback```: callable | Listen for a pre checkout query |
-| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](todo) section |
+| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](https://github.com/bohzio/zanzara/wiki#conversations) section |
 | onSuccessfulPayment | ```$callback```: callable | Listen for a successful payment |
 | onPassportData | ```$callback```: callable | Listen for a passport data message |
 | onInlineQuery | ```$callback```: callable | Listen for an inline query |
@@ -430,7 +430,7 @@ we strongly encourage you to provide a ```PSR-3``` Logger implementation to Zanz
 
 $logger = // your logger.
 
-$bot = new Zanzara($_ENV['BOT_KEY'], new Config(), $logger);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], new Config(), $logger);
 
 $bot->run();
 ```
@@ -460,7 +460,7 @@ to be exposed under ```https``` protocol. To try webhook mode locally you can us
 [ngrok](https://ngrok.com/) in order to expose your local webserver to the internet. For ```production``` setup we
 suggest you to follow [ReactPHP](https://github.com/reactphp/http) and [Telegram](https://core.telegram.org/bots/webhooks)
 guides.  
-Before you actually start to receive updates you need to [set your bot's webhook](todo).
+Before you actually start to receive updates you need to [set your bot's webhook](https://github.com/bohzio/zanzara/wiki#set-webhook).
 
 #### Webhook with other http servers
 To use Zanzara with other http server, such as Apache or NGINX:
@@ -474,7 +474,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 $bot->run();
 ```
 Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.  
-Before you actually start to receive updates you need to [set your bot's webhook](todo).
+Before you actually start to receive updates you need to [set your bot's webhook](https://github.com/bohzio/zanzara/wiki#set-webhook).
 
 #### Set webhook
 We prepared a snippet to set the webhook. Assuming that you placed your ```hook.php``` script in the root of your
@@ -487,7 +487,7 @@ use Zanzara\Zanzara;
 
 require __DIR__ . '/../autoload.php';
 
-$bot = new Zanzara($_ENV['BOT_KEY']);
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 $telegram = $bot->getTelegram();
 
 $telegram->setWebhook('https://mydomain.com/hook.php')->then(
@@ -514,7 +514,7 @@ $config = new Config();
 $config->setUpdateMode(Config::WEBHOOK_MODE); // or Config::REACTPHP_WEBHOOK_MODE
 $config->setWebhookTokenCheck(true);
 
-$bot = new Zanzara($_ENV['BOT_KEY']);
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->run();
 ```
