@@ -1,15 +1,15 @@
 Sections:
-* [Why Zanzara?]()
-* [Get started]()
-* [Update listeners](todo)
-* [Update object](todo)
-* [Telegram Api methods](todo)
-* [Middleware](todo)
-* [Conversations](todo)
-* [Bulk messaging](todo)
-* [Error Handling](todo)
-* [Polling or Webhook](todo)
-* [FAQ](todo)
+* [Why Zanzara?](https://github.com/bohzio/zanzara/wiki#why-zanzara)
+* [Get started](https://github.com/bohzio/zanzara/wiki#get-started)
+* [Update listeners](https://github.com/bohzio/zanzara/wiki#update-listeners)
+* [Update object](https://github.com/bohzio/zanzara/wiki#update-object)
+* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods)
+* [Middleware](https://github.com/bohzio/zanzara/wiki#middleware)
+* [Conversations](https://github.com/bohzio/zanzara/wiki#conversations)
+* [Bulk messaging](https://github.com/bohzio/zanzara/wiki#bulk-messaging)
+* [Error Handling](https://github.com/bohzio/zanzara/wiki#error-handling)
+* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki#polling-or-webhook)
+* [FAQ](https://github.com/bohzio/zanzara/wiki#faq)
 
 # Why Zanzara?
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
