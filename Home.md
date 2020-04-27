@@ -326,7 +326,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 #### Complete method list:
 | Method | Parameters | Return type | Documentation |
 | --- | --- | --- | --- |
-| getUpdates | ```$offset```: int<br>```$timeout```: int<br>```$limit```: int<br>```$allowed_updates```: array | [Update](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Update.php) | https://core.telegram.org/bots/api#getupdates
+| getUpdates | ```$offset```: int<br>```$timeout```: int<br>```$limit```: int<br>```$allowed_updates```: array | array of [Update](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Update.php) | https://core.telegram.org/bots/api#getupdates
 | sendMessage | ```$text```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmessage
 | sendBulkMessage | ```$chatIds```: array<br>```$text```: string<br>```$opt```: array | void | https://core.telegram.org/bots/api#sendmessage
 | setWebhook | ```$url```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setwebhook
@@ -340,7 +340,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 | sendAnimation | ```$animation```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendanimation
 | sendVoice | ```$voice```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvoice
 | sendVideoNote | ```$video_note```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvideonote
-| sendMediaGroup | ```$media```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmediagroup
+| sendMediaGroup | ```$media```<br>```$opt```: array | array of [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmediagroup
 | sendLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendlocation
 | editMessageLiveLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagelivelocation
 | stopMessageLiveLocation | ```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#stopmessagelivelocation
@@ -366,7 +366,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 | unpinChatMessage | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#unpinchatmessage
 | leaveChat | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#leavechat
 | getChat | ```$chat_id```: int<br>```$opt```: array | [Chat](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) | https://core.telegram.org/bots/api#getchat
-| getChatAdministrators | ```$chat_id```: int<br>```$opt```: array | [ChatMember](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
+| getChatAdministrators | ```$chat_id```: int<br>```$opt```: array | array of [ChatMember](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
 | getChatMembersCount | ```$chat_id```: int<br>```$opt```: array | void | https://core.telegram.org/bots/api#getchatmemberscount
 | getChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | [ChatMember](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatmember
 | setChatStickerSet | ```$chat_id```: int<br>```$sticker_set_name```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatstickerset
@@ -394,7 +394,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 | setPassportDataErrors | ```$user_id```: int<br>```$errors```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setpassportdataerrors
 | sendGame | ```$game_short_name```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendgame
 | setGameScore | ```$user_id```: int<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
-| getGameHighScores | ```$user_id```: int<br>```$opt```: array | [GameHighScore](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
+| getGameHighScores | ```$user_id```: int<br>```$opt```: array | array of [GameHighScore](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
 
 # Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
