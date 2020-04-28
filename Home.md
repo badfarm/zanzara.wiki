@@ -1,15 +1,15 @@
 Sections:
-* [Why Zanzara?](https://github.com/bohzio/zanzara/wiki#why-zanzara)
-* [Get started](https://github.com/bohzio/zanzara/wiki#get-started)
-* [Update listeners](https://github.com/bohzio/zanzara/wiki#update-listeners)
-* [Update object](https://github.com/bohzio/zanzara/wiki#update-object)
-* [Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods)
-* [Middleware](https://github.com/bohzio/zanzara/wiki#middleware)
-* [Conversations](https://github.com/bohzio/zanzara/wiki#conversations)
-* [Bulk messaging](https://github.com/bohzio/zanzara/wiki#bulk-messaging)
-* [Error Handling](https://github.com/bohzio/zanzara/wiki#error-handling)
-* [Polling or Webhook](https://github.com/bohzio/zanzara/wiki#polling-or-webhook)
-* [FAQ](https://github.com/bohzio/zanzara/wiki#faq)
+* [Why Zanzara?](#why-zanzara)
+* [Get started](#get-started)
+* [Update listeners](#update-listeners)
+* [Update object](#update-object)
+* [Telegram Api methods](#telegram-api-methods)
+* [Middleware](#middleware)
+* [Conversations](#conversations)
+* [Bulk messaging](#bulk-messaging)
+* [Error Handling](#error-handling)
+* [Polling or Webhook](#polling-or-webhook)
+* [FAQ](#faq)
 
 # Why Zanzara?
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
@@ -84,7 +84,7 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-More on [Middleware](https://github.com/bohzio/zanzara/wiki#middleware) section.
+More on [Middleware](#middleware) section.
 
 #### No more 429 annoying errors
 Have you ever got a ```429``` error from Telegram? It happens when you send ```too many messages``` to one or more
@@ -102,10 +102,10 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-More on [Bulk messaging](https://github.com/bohzio/zanzara/wiki#bulk-messaging) section.
+More on [Bulk messaging](#bulk-messaging) section.
 
 #### Step by step messages (conversations)
-More on [Conversations](https://github.com/bohzio/zanzara/wiki#conversations) section.
+More on [Conversations](#conversations) section.
 
 # Get started
 #### What is Zanzara?
@@ -138,7 +138,7 @@ Its constructor takes one mandatory parameter: your bot ```token```. We strongly
 ```.env``` file and include it through [dotenv](https://github.com/vlucas/phpdotenv) libraries. We will discuss other
 parameters along the next sections.
 > Note: by default Zanzara starts in [polling](https://core.telegram.org/bots/api#getupdates) mode. This should be the way to go for development environment and
-> simpler bots. To use webhook mode see [Polling or Webhook](https://github.com/bohzio/zanzara/wiki#polling-or-webhook).
+> simpler bots. To use webhook mode see [Polling or Webhook](#polling-or-webhook).
 
 #### Listen for updates
 Next thing to do is to tell the Framework that we want to listen for Telegram updates.  
@@ -153,7 +153,7 @@ $bot->onCommand('start', function (Context $ctx) {
 });
 ```
 
-You can find the complete list of listener methods in [Update listeners](https://github.com/bohzio/zanzara/wiki#update-listeners) section.
+You can find the complete list of listener methods in [Update listeners](#update-listeners) section.
 
 #### The Context object
 As you have seen, each listener method takes a ```callback``` function as parameter. The callback must always
@@ -180,8 +180,8 @@ $bot->onCbQuery(function (Context $ctx) {
     $ctx->answerCallbackQuery($callbackQuery->getId());
 });
 ```
-For further info see [Update object](https://github.com/bohzio/zanzara/wiki#update-object) and
-[Telegram Api methods](https://github.com/bohzio/zanzara/wiki#telegram-api-methods).
+For further info see [Update object](#update-object) and
+[Telegram Api methods](#telegram-api-methods).
 
 #### Run
 After having defined the listeners just run your bot:
@@ -204,7 +204,7 @@ Here the listener methods for Telegram updates based on the type:
 | onCbQuery | ```$callback```: callable | Listen for a generic callback query |
 | onShippingQuery | ```$callback```: callable | Listener for a shipping query |
 | onPreCheckoutQuery | ```$callback```: callable | Listen for a pre checkout query |
-| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](https://github.com/bohzio/zanzara/wiki#conversations) section |
+| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](#conversations) section |
 | onSuccessfulPayment | ```$callback```: callable | Listen for a successful payment |
 | onPassportData | ```$callback```: callable | Listen for a passport data message |
 | onInlineQuery | ```$callback```: callable | Listen for an inline query |
@@ -423,22 +423,18 @@ or classes that implement a ```MiddlewareInterface``` which defines a ```handle(
 
 class AuthMiddleware implements MiddlewareInterface
 {
-
     public function handle(Context $ctx, $next)
     {
         // ... do something before
         $next($ctx);
         // ... do something after
     }
-
 }
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
-
     $ctx->reply('Hello');
-
 })->middleware(new AuthMiddleware());
 
 $bot->run();
@@ -528,7 +524,7 @@ to be exposed under ```https``` protocol. To try webhook mode locally you can us
 [ngrok](https://ngrok.com/) in order to expose your local webserver to the internet. For ```production``` setup we
 suggest you to follow [ReactPHP](https://github.com/reactphp/http) and [Telegram](https://core.telegram.org/bots/webhooks)
 guides.  
-Before you actually start to receive updates you need to [set your bot's webhook](https://github.com/bohzio/zanzara/wiki#set-webhook).
+Before you actually start to receive updates you need to [set your bot's webhook](#set-webhook).
 
 #### Webhook with other http servers
 To use Zanzara with other http server, such as Apache or NGINX:
@@ -542,7 +538,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 $bot->run();
 ```
 Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.  
-Before you actually start to receive updates you need to [set your bot's webhook](https://github.com/bohzio/zanzara/wiki#set-webhook).
+Before you actually start to receive updates you need to [set your bot's webhook](#set-webhook).
 
 #### Set webhook
 We prepared a snippet to set the webhook. Assuming that you placed your ```hook.php``` script in the root of your
@@ -589,5 +585,5 @@ $bot->run();
 
 # FAQ
 #### Where is the ReactPHP loop?
-The [ReactPHP](https://reactphp.org/) loop is already managed by the Framework. You don't need to create and run it.
-If you really want to access the loop just call the ```$bot->getLoop()``` method.  
+The [ReactPHP](https://reactphp.org/) loop is managed by the Framework. You don't need to create and run it.
+If you really want to access the loop just call the ```$bot->getLoop()``` method.
