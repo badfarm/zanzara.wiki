@@ -1,4 +1,4 @@
-* [Why Zanzara?](https://github.com/bohzio/zanzara/wiki#why-zanzara)
+* [Why Zanzara?](#why-zanzara)
 * [Get started](https://github.com/bohzio/zanzara/wiki#get-started)
 * [Update listeners](https://github.com/bohzio/zanzara/wiki#update-listeners)
 * [Update object](https://github.com/bohzio/zanzara/wiki#update-object)
