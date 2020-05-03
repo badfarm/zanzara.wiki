@@ -204,7 +204,6 @@ Here the listener methods for Telegram updates based on the type:
 | onCbQuery | ```$callback```: callable | Listen for a generic callback query |
 | onShippingQuery | ```$callback```: callable | Listener for a shipping query |
 | onPreCheckoutQuery | ```$callback```: callable | Listen for a pre checkout query |
-| onConversation | ```$conversationId```: string<br>```$callback```: callable | Listen for a conversation with the specified id. More on [Conversations](#conversations) section |
 | onSuccessfulPayment | ```$callback```: callable | Listen for a successful payment |
 | onPassportData | ```$callback```: callable | Listen for a passport data message |
 | onInlineQuery | ```$callback```: callable | Listen for an inline query |
@@ -326,7 +325,6 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 #### Complete method list:
 | Method | Parameters | Return type | Documentation |
 | --- | --- | --- | --- |
-| getUpdates | ```$offset```: int<br>```$timeout```: int<br>```$limit```: int<br>```$allowed_updates```: array | array of [Update](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Update.php) | https://core.telegram.org/bots/api#getupdates
 | sendMessage | ```$text```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmessage
 | sendBulkMessage | ```$chatIds```: array<br>```$text```: string<br>```$opt```: array | void | https://core.telegram.org/bots/api#sendmessage
 | setWebhook | ```$url```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setwebhook
