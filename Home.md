@@ -51,7 +51,7 @@ $bot->onCommand("start", function (Context $ctx) {
         function (Message $message) {
             // success
         },
-        function (ErrorResponse $error) {
+        function (TelegramException $error) {
             // failed
         }
     );
@@ -114,7 +114,7 @@ We suppose you're already familiar with [Telegram](https://core.telegram.org/bot
 [Composer](https://getcomposer.org/) and that you've at least heard of [ReactPHP](https://reactphp.org/).  
 
 #### Requirements
-Just make sure to have PHP (>= 7.0) and [Composer](https://getcomposer.org/) installed on your machine.
+Just make sure to have PHP (>= 7.1) and [Composer](https://getcomposer.org/) installed on your machine.
 > We suppose you've already created a Telegram Bot through [@BotFather](https://telegram.me/BotFather) and you have
 > a valid bot token. If not, please read the official Telegram
 > [documentation](https://core.telegram.org/bots#creating-a-new-bot) before continuing.
@@ -124,6 +124,9 @@ You install Zanzara through ```composer``` as follows:
 ```
 composer require bohzio/zanzara
 ```
+
+#### Skeleton
+We prepared a [skeleton]() project that helps you to start with Zanzara.
 
 #### Zanzara class
 First thing to do is to instantiate the Zanzara class (ensure to have included the ```autoload.php``` file):
@@ -168,7 +171,7 @@ $bot->onCommand('start', function (Context $ctx) {
     $userId = $ctx->getMessage()->getFrom()->getId();
 
     $ctx->getUserProfilePhotos($userId);
-    $ctx->sendMessage('I have just stolen your profile photos!');
+    $ctx->sendMessage('I have just stolen your profile photos');
 });
 
 $bot->onCbQuery(function (Context $ctx) {
@@ -177,7 +180,7 @@ $bot->onCbQuery(function (Context $ctx) {
     if ($callbackQuery->getData() === '1') {
         $ctx->sendInvoice('1 Pepperoni Pizza', $_ENV['PROVIDER_TOKEN']);
     }
-    $ctx->answerCallbackQuery($callbackQuery->getId());
+    $ctx->answerCallbackQuery();
 });
 ```
 For further info see [Update object](#update-object) and
@@ -201,6 +204,7 @@ Here the listener methods for Telegram updates based on the type:
 | onReplyToMessage | ```$callback```: callable | Listen for a message that is a reply of another message |
 | onEditedMessage | ```$callback```: callable | Listen for an edited message |
 | onCbQueryText | ```$text```: string<br>```$callback```: callable | Listen for a callback query with the specified message text |
+| onCbQueryData | ```$data```: array<br>```$callback```: callable | Listen for a callback query with the specified callback data |
 | onCbQuery | ```$callback```: callable | Listen for a generic callback query |
 | onShippingQuery | ```$callback```: callable | Listener for a shipping query |
 | onPreCheckoutQuery | ```$callback```: callable | Listen for a pre checkout query |
@@ -281,9 +285,9 @@ $bot->onCommand('start', function (Context $ctx) {
         function (Message $message) {
             // success
         },
-        function (ErrorResponse $error) {
-            echo $error->getErrorCode();
-            echo $error->getDescription();
+        function (TelegramException $e) {
+            echo $e->getErrorCode();
+            echo $e->getDescription();
         }
     );
 });
@@ -540,8 +544,6 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], new Config(), $logger);
 
 $bot->run();
 ```
-> Note: your logger implementation should be asynchronous in order to avoid blocking filesystem operation. More on
-> [ReactPHP](https://github.com/reactphp/reactphp/wiki/Users#logging) official documentation.
 
 # Polling or Webhook
 #### Polling
@@ -599,9 +601,6 @@ $telegram = $bot->getTelegram();
 $telegram->setWebhook('https://mydomain.com/hook.php')->then(
     function ($true) {
         echo 'Webhook set successfully';
-    },
-    function (ErrorResponse $error) {
-        echo $error;
     }
 );
 
