@@ -88,7 +88,7 @@ More on [Middleware](#middleware) section.
 
 #### No more 429 annoying errors
 Have you ever got a ```429``` error from Telegram? It happens when you send ```too many messages``` to one or more
-chats. The official Telegram [documentation](https://core.telegram.org/bots/faq#broadcasting-to-users) encourage you to
+chats. The official Telegram [documentation](https://core.telegram.org/bots/faq#broadcasting-to-users) encourages you to
 spread notifications over longer intervals. We do it for you, just use the ```sendBulkMessage``` method:
 ```php
 <?php
@@ -551,7 +551,7 @@ By default Zanzara starts in ```polling``` mode. It is the best choice for devel
 it does not require a web server with https enabled.  
 
 #### Webhook with ReactPHP http server
-If you want to switch to ```webhook``` mode you need to setup an http server. ReactPHP comes with a built-in
+If you want to switch to ```webhook``` mode you need to set up an http server. ReactPHP comes with a built-in
 [http server](https://github.com/reactphp/http). If you would like to use it:
 ```php
 <?php
