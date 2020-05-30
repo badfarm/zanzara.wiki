@@ -104,8 +104,8 @@ $bot->run();
 ```
 More on [Bulk messaging](#bulk-messaging) section.
 
-#### Step by step messages (conversations)
-More on [Conversations](#conversations) section.
+#### And many other features like:
+* [Conversations and user data cache](#conversations-and-user-data-cache)
 
 # Get started
 #### What is Zanzara?
@@ -126,7 +126,14 @@ composer require bohzio/zanzara
 ```
 
 #### Skeleton
-We prepared a [skeleton]() project that helps you to start with Zanzara.
+We prepared a [skeleton](https://github.com/bohzio/zanzara-skeleton) project that helps you to start with Zanzara. If you would like to use it run:
+```
+composer create-project bohzio/zanzara
+```
+To run the project just execute:
+```
+composer start
+```
 
 #### Zanzara class
 First thing to do is to instantiate the Zanzara class (ensure to have included the ```autoload.php``` file):
