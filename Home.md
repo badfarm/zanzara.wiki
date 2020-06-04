@@ -333,6 +333,39 @@ $config->setParseMode(Config::PARSE_MODE_HTML);
 $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 ```
 
+#### Working with files
+Some Telegram Api methods allow you to work with files. For example to ```send a file``` you do:
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand("photo", function (Context $ctx) {
+    $ctx->sendPhoto(new InputFile("file/photo.jpeg"));
+});
+
+$bot->run();
+```
+By default the file reading operation is ```synchronous```. This means that the loop is blocked until the whole file
+was read.  
+If you want make it asynchronous you can switch to [ReactPHP FileSystem](https://github.com/reactphp/filesystem):
+```php
+<?php
+
+$config = new Config();
+$config->useReactFileSystem(true);
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+
+$bot->onCommand("photo", function (Context $ctx) {
+    $ctx->sendPhoto(new InputFile("file/photo.jpeg"));
+});
+
+$bot->run();
+```
+This way has only one drawback: currently it ```doesn't work``` on Windows machines, just on unix ones.  
+We hope that the ReactPHP team stabilizes the library as soon as possible adding support for Windows, but if this isn't
+a problem for you, feel free to use it.
+
 #### Complete method list:
 | Method | Parameters | Return type | Documentation |
 | --- | --- | --- | --- |
@@ -541,13 +574,16 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 # Error Handling
 ```Zanzara``` makes all the possible to keep your bot running. So if an ```exception``` occurs the framework catches and
 logs it without stopping the process. But where are errors logged? Both in console and in your log files. In fact,
-we strongly encourage you to provide a ```PSR-3``` Logger implementation to Zanzara's constructor: 
+we strongly encourage you to provide a ```PSR-3``` Logger implementation: 
 ```php
 <?php
 
 $logger = // your logger.
 
-$bot = new Zanzara($_ENV['BOT_TOKEN'], new Config(), $logger);
+$config = new Config();
+$config->setLogger($logger);
+
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 
 $bot->run();
 ```
