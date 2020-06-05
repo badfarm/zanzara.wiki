@@ -347,7 +347,7 @@ $bot->onCommand("photo", function (Context $ctx) {
 $bot->run();
 ```
 By default the file reading operation is ```synchronous```. This means that the loop is blocked until the whole file
-was read.  
+is read.  
 If you want make it asynchronous you can switch to [ReactPHP FileSystem](https://github.com/reactphp/filesystem):
 ```php
 <?php
