@@ -572,9 +572,8 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 ```
 
 # Error Handling
-```Zanzara``` makes all the possible to keep your bot running. So if an ```exception``` occurs the framework catches and
-logs it without stopping the process. But where are errors logged? Both in console and in your log files. In fact,
-we strongly encourage you to provide a ```PSR-3``` Logger implementation: 
+On errors ```Zanzara``` logs them to ```STDERR``` and to your log files (if a logger is provided). You can specify
+a ```PSR-3``` Logger implementation as follows:
 ```php
 <?php
 
@@ -582,6 +581,19 @@ $logger = // your logger.
 
 $config = new Config();
 $config->setLogger($logger);
+
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+
+$bot->run();
+```
+If you want to perform further operations when errors happen, define a function that handles them:
+```php
+<?php
+
+$config = new Config();
+$config->setErrorHandler(function ($e, Context $ctx) {
+    echo "Custom exception management";
+});
 
 $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 
