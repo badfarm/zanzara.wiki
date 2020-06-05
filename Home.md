@@ -147,8 +147,8 @@ $bot = new Zanzara($_ENV['BOT_TOKEN']);
 Its constructor takes one mandatory parameter: your bot ```token```. We strongly encourage you to put it in an external
 ```.env``` file and include it through [dotenv](https://github.com/vlucas/phpdotenv) libraries. We will discuss other
 parameters along the next sections.
-> Note: by default Zanzara starts in [polling](https://core.telegram.org/bots/api#getupdates) mode. This should be the way to go for development environment and
-> simpler bots. To use webhook mode see [Polling or Webhook](#polling-or-webhook).
+> Note: by default Zanzara starts in [polling](https://core.telegram.org/bots/api#getupdates) mode. To use webhooks
+> see [Polling or Webhook](#polling-or-webhook).
 
 #### Listen for updates
 Next thing to do is to tell the Framework that we want to listen for Telegram updates.  
@@ -590,8 +590,8 @@ $bot->run();
 
 # Polling or Webhook
 #### Polling
-By default Zanzara starts in ```polling``` mode. It is the best choice for development and simpler Telegram bots since
-it does not require a web server with https enabled.  
+By default Zanzara starts in ```polling``` mode. It is the best choice for most Telegram bots since it does not require
+a web server with https enabled.  
 
 #### Webhook with ReactPHP http server
 If you want to switch to ```webhook``` mode you need to set up an http server. ReactPHP comes with a built-in
