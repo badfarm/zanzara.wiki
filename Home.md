@@ -626,6 +626,9 @@ $bot->run();
 ```
 Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.  
 Before you actually start to receive updates you need to [set your bot's webhook](#set-webhook).
+> Note: using this mode you don't have features like ```Conversations``` working out of the box, since by default they
+> are based on in-memory cache systems. Anyway, you can have them working just by relying on other cache
+> implementations. More info on [Conversations and user data cache](#conversations-and-user-data-cache).
 
 #### Set webhook
 We prepared a snippet to set the webhook. Assuming that you placed your ```hook.php``` script in the root of your
