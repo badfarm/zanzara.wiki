@@ -104,7 +104,7 @@ $bot->run();
 ```
 More on [Bulk messaging](#bulk-messaging) section.
 
-#### And many other features like:
+#### And other features like:
 * [Conversations and user data cache](#conversations-and-user-data-cache)
 
 # Get started
