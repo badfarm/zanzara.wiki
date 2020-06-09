@@ -334,7 +334,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 ```
 
 #### Working with files
-Some Telegram Api methods allow you to work with files. For example to ```send a file``` you do:
+Some Telegram Api methods allow you to work with files. For example to ```send a photo``` you do:
 ```php
 <?php
 
