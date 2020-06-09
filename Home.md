@@ -277,7 +277,7 @@ time you need info about the api.
 You interact with Telegram Api either through the ```Context``` object or the ```Telegram``` object provided by
 ```$bot->getTelegram()```.
 
-Since Zanzara is based on [ReactPHP]() the http requests are made with an asynchronous [http client]().
+Since Zanzara is based on [ReactPHP]() the http requests are made with an asynchronous [http client](https://github.com/clue/reactphp-buzz).
 
 Each method returns a ```PromiseInterface```. On success the promise returns the object declared as return type
 of the method, an ```TelegramException``` otherwise. Here an example with ```sendMessage()```:
