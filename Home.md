@@ -122,13 +122,13 @@ Just make sure to have PHP (>= 7.1) and [Composer](https://getcomposer.org/) ins
 #### Installation
 You install Zanzara through ```composer``` as follows:
 ```
-composer require bohzio/zanzara
+composer require badfarm/zanzara
 ```
 
 #### Skeleton
-We prepared a [skeleton](https://github.com/bohzio/zanzara-skeleton) project that helps you to start with Zanzara. If you would like to use it run:
+We prepared a [skeleton](https://github.com/badfarm/zanzara-skeleton) project that helps you to start with Zanzara. If you would like to use it run:
 ```
-composer create-project bohzio/zanzara
+composer create-project badfarm/zanzara
 ```
 To run the project just execute:
 ```
@@ -250,19 +250,19 @@ You access the Update object with ```$ctx->getUpdate()```. To make your code les
 | Method | Return type |
 | --- | --- |
 | getUpdateId | int |
-| getMessage | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) |
-| getEditedMessage | [EditedMessage](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/EditedMessage.php) |
-| getChannelPost | [ChannelPost](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChannelPost.php) |
-| getEditedChannelPost | [EditedChannelPost](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/EditedChannelPost.php) |
-| getInlineQuery | [InlineQuery](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/InlineQuery.php) |
-| getChosenInlineResult | [ChosenInlineResult](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChosenInlineResult.php) |
-| getCallbackQuery | [CallbackQuery](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/CallbackQuery.php) |
-| getShippingQuery | [ShippingQuery](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Shipping/ShippingQuery.php) |
-| getPreCheckoutQuery | [PreCheckoutQuery](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Shipping/PreCheckoutQuery.php) |
-| getPoll | [Poll](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) |
-| getPollAnswer | [PollAnswer](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/PollAnswer.php) |
-| getEffectiveUser | [User](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/User.php) |
-| getEffectiveChat | [Chat](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) |
+| getMessage | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) |
+| getEditedMessage | [EditedMessage](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/EditedMessage.php) |
+| getChannelPost | [ChannelPost](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChannelPost.php) |
+| getEditedChannelPost | [EditedChannelPost](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/EditedChannelPost.php) |
+| getInlineQuery | [InlineQuery](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/InlineQuery.php) |
+| getChosenInlineResult | [ChosenInlineResult](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChosenInlineResult.php) |
+| getCallbackQuery | [CallbackQuery](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/CallbackQuery.php) |
+| getShippingQuery | [ShippingQuery](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Shipping/ShippingQuery.php) |
+| getPreCheckoutQuery | [PreCheckoutQuery](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Shipping/PreCheckoutQuery.php) |
+| getPoll | [Poll](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) |
+| getPollAnswer | [PollAnswer](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/PollAnswer.php) |
+| getEffectiveUser | [User](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/User.php) |
+| getEffectiveChat | [Chat](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) |
 
 > Note: ```$ctx->getEffectiveChat()``` and ```$ctx->getEffectiveUser()``` allow to get user info regardless of the 
 > update type. For example if the Update is a ```Message``` the getEffectiveUser() method will return the same value
@@ -369,30 +369,30 @@ a problem for you, feel free to use it.
 #### Complete method list:
 | Method | Parameters | Return type | Documentation |
 | --- | --- | --- | --- |
-| sendMessage | ```$text```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmessage
+| sendMessage | ```$text```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmessage
 | sendBulkMessage | ```$chatIds```: array<br>```$text```: string<br>```$opt```: array | void | https://core.telegram.org/bots/api#sendmessage
 | setWebhook | ```$url```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setwebhook
-| getWebhookInfo |  | [WebhookInfo](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Webhook/WebhookInfo.php) | https://core.telegram.org/bots/api#getwebhookinfo
+| getWebhookInfo |  | [WebhookInfo](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Webhook/WebhookInfo.php) | https://core.telegram.org/bots/api#getwebhookinfo
 | deleteWebhook |  | True | https://core.telegram.org/bots/api#deletewebhook
-| forwardMessage | ```$chat_id```: int<br>```$from_chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#forwardmessage
-| sendPhoto | ```$photo```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendphoto
-| sendAudio | ```$audio```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendaudio
-| sendDocument | ```$document```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddocument
-| sendVideo | ```$video```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvideo
-| sendAnimation | ```$animation```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendanimation
-| sendVoice | ```$voice```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvoice
-| sendVideoNote | ```$video_note```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvideonote
-| sendMediaGroup | ```$media```<br>```$opt```: array | array of [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmediagroup
-| sendLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendlocation
-| editMessageLiveLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagelivelocation
-| stopMessageLiveLocation | ```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#stopmessagelivelocation
-| sendVenue | ```$latitude```<br>```$longitude```<br>```$title```: string<br>```$address```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvenue
-| sendContact | ```$phone_number```: string<br>```$first_name```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendcontact
-| sendPoll | ```$question```: string<br>```$options```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendpoll
-| sendDice | ```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddice
+| forwardMessage | ```$chat_id```: int<br>```$from_chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#forwardmessage
+| sendPhoto | ```$photo```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendphoto
+| sendAudio | ```$audio```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendaudio
+| sendDocument | ```$document```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddocument
+| sendVideo | ```$video```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvideo
+| sendAnimation | ```$animation```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendanimation
+| sendVoice | ```$voice```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvoice
+| sendVideoNote | ```$video_note```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvideonote
+| sendMediaGroup | ```$media```<br>```$opt```: array | array of [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmediagroup
+| sendLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendlocation
+| editMessageLiveLocation | ```$latitude```<br>```$longitude```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagelivelocation
+| stopMessageLiveLocation | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#stopmessagelivelocation
+| sendVenue | ```$latitude```<br>```$longitude```<br>```$title```: string<br>```$address```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendvenue
+| sendContact | ```$phone_number```: string<br>```$first_name```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendcontact
+| sendPoll | ```$question```: string<br>```$options```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendpoll
+| sendDice | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddice
 | sendChatAction | ```$action```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#sendchataction
-| getUserProfilePhotos | ```$user_id```: int<br>```$opt```: array | [UserProfilePhotos](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/UserProfilePhotos.php) | https://core.telegram.org/bots/api#getuserprofilephotos
-| getFile | ```$file_id```: string<br>```$opt```: array | [File](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#getfile
+| getUserProfilePhotos | ```$user_id```: int<br>```$opt```: array | [UserProfilePhotos](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/UserProfilePhotos.php) | https://core.telegram.org/bots/api#getuserprofilephotos
+| getFile | ```$file_id```: string<br>```$opt```: array | [File](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#getfile
 | kickChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#kickchatmember
 | unbanChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#unbanchatmember
 | restrictChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$permissions```<br>```$opt```: array | True | https://core.telegram.org/bots/api#restrictchatmember
@@ -407,36 +407,36 @@ a problem for you, feel free to use it.
 | pinChatMessage | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#pinchatmessage
 | unpinChatMessage | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#unpinchatmessage
 | leaveChat | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#leavechat
-| getChat | ```$chat_id```: int<br>```$opt```: array | [Chat](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) | https://core.telegram.org/bots/api#getchat
-| getChatAdministrators | ```$chat_id```: int<br>```$opt```: array | array of [ChatMember](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
+| getChat | ```$chat_id```: int<br>```$opt```: array | [Chat](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) | https://core.telegram.org/bots/api#getchat
+| getChatAdministrators | ```$chat_id```: int<br>```$opt```: array | array of [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
 | getChatMembersCount | ```$chat_id```: int<br>```$opt```: array | void | https://core.telegram.org/bots/api#getchatmemberscount
-| getChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | [ChatMember](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatmember
+| getChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatmember
 | setChatStickerSet | ```$chat_id```: int<br>```$sticker_set_name```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatstickerset
 | deleteChatStickerSet | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletechatstickerset
 | answerCallbackQuery | ```$opt```: array | True | https://core.telegram.org/bots/api#answercallbackquery
 | setMyCommands | ```$commands```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setmycommands
-| editMessageText | ```$text```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagetext
-| editMessageCaption | ```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagecaption
-| editMessageMedia | ```$media```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagemedia
-| editMessageReplyMarkup | ```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagereplymarkup
-| stopPoll | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Poll](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) | https://core.telegram.org/bots/api#stoppoll
+| editMessageText | ```$text```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagetext
+| editMessageCaption | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagecaption
+| editMessageMedia | ```$media```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagemedia
+| editMessageReplyMarkup | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagereplymarkup
+| stopPoll | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Poll](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) | https://core.telegram.org/bots/api#stoppoll
 | deleteMessage | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletemessage
-| sendSticker | ```$sticker```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendsticker
-| getStickerSet | ```$name```: string<br>```$opt```: array | [StickerSet](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/StickerSet.php) | https://core.telegram.org/bots/api#getstickerset
-| uploadStickerFile | ```$user_id```: int<br>```$png_sticker```<br>```$opt```: array | [File](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#uploadstickerfile
+| sendSticker | ```$sticker```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendsticker
+| getStickerSet | ```$name```: string<br>```$opt```: array | [StickerSet](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/StickerSet.php) | https://core.telegram.org/bots/api#getstickerset
+| uploadStickerFile | ```$user_id```: int<br>```$png_sticker```<br>```$opt```: array | [File](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#uploadstickerfile
 | createNewStickerSet | ```$user_id```: int<br>```$name```: string<br>```$title```: string<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#createnewstickerset
 | addStickerToSet | ```$user_id```: int<br>```$name```: string<br>```$png_sticker```<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#addstickertoset
 | setStickerPositionInSet | ```$sticker```: string<br>```$position```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#setstickerpositioninset
 | deleteStickerFromSet | ```$sticker```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletestickerfromset
 | setStickerSetThumb | ```$name```: string<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#setstickersetthumb
 | answerInlineQuery | ```$results```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answerinlinequery
-| sendInvoice | ```$title```: string<br>```$description```: string<br>```$payload```: string<br>```$provider_token```: string<br>```$start_parameter```: string<br>```$currency```: string<br>```$prices```<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendinvoice
+| sendInvoice | ```$title```: string<br>```$description```: string<br>```$payload```: string<br>```$provider_token```: string<br>```$start_parameter```: string<br>```$currency```: string<br>```$prices```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendinvoice
 | answerShippingQuery | ```$ok```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answershippingquery
 | answerPreCheckoutQuery | ```$ok```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answerprecheckoutquery
 | setPassportDataErrors | ```$user_id```: int<br>```$errors```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setpassportdataerrors
-| sendGame | ```$game_short_name```: string<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendgame
-| setGameScore | ```$user_id```: int<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
-| getGameHighScores | ```$user_id```: int<br>```$opt```: array | array of [GameHighScore](https://github.com/bohzio/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
+| sendGame | ```$game_short_name```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendgame
+| setGameScore | ```$user_id```: int<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
+| getGameHighScores | ```$user_id```: int<br>```$opt```: array | array of [GameHighScore](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
 
 # Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
