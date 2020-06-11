@@ -504,7 +504,7 @@ pass a cache implementation that follow [react php cache interface](https://gith
 By default Zanzara use the ArrayCache implementation
 
 In this example without config, by default zanzara start in polling mode with ArrayCache as cache.
-```
+```php
 $bot = new Zanzara( $_ENV['BOT_KEY']);
 
 $bot->onCommand("start", function (Context $ctx) {
