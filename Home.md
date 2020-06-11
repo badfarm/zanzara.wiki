@@ -500,19 +500,12 @@ Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share 
 
 # Conversations
 We need a way to handle the state in a persistent way across "sessions". In the config with the setCache method you can
-pass a cache implementation that follow [psr-6 interface](https://www.php-fig.org/psr/psr-6/).
-By default Zanzara use these implementations:
-- [ArrayAdapter](https://symfony.com/doc/current/components/cache/adapters/array_cache_adapter.html) if started in polling mode (this is not persistant, everything is deleted on every restart)
-- [FilesystemAdapter](https://symfony.com/doc/current/components/cache/adapters/filesystem_adapter.html) if started in webhook mode 
+pass a cache implementation that follow [reach php cache interface](https://github.com/reactphp/cache).
+By default Zanzara use the ArrayCache implementation
 
-Zanzara has a dependecy to [symfony cache](https://symfony.com/doc/current/components/cache.html), so you can use all the implementations provided in their website.
+In this example without config, by default zanzara start in polling mode with ArrayCache as cache.
 
-In this example without config, by default zanzara start in polling mode with ArrayAdapter as cache.
-This cache implementation should be used only in development for quick prototyping, we suggest more robust cache adapter such as [redis](https://symfony.com/doc/current/components/cache/adapters/redis_adapter.html)
-or [memcached](https://symfony.com/doc/current/components/cache/adapters/memcached_adapter.html)
-```php
 $bot = new Zanzara( $_ENV['BOT_KEY']);
-
 
 $bot->onCommand("start", function (Context $ctx) {
     $ctx->sendMessage("Hi, what's your name?");
