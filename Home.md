@@ -500,11 +500,11 @@ Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share 
 
 # Conversations
 We need a way to handle the state in a persistent way across "sessions". In the config with the setCache method you can
-pass a cache implementation that follow [reach php cache interface](https://github.com/reactphp/cache).
+pass a cache implementation that follow [react php cache interface](https://github.com/reactphp/cache).
 By default Zanzara use the ArrayCache implementation
 
 In this example without config, by default zanzara start in polling mode with ArrayCache as cache.
-
+```
 $bot = new Zanzara( $_ENV['BOT_KEY']);
 
 $bot->onCommand("start", function (Context $ctx) {
