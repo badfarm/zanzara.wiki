@@ -5,7 +5,7 @@ Sections:
 * [Update object](#update-object)
 * [Telegram Api methods](#telegram-api-methods)
 * [Middleware](#middleware)
-* [Conversations](#conversations)
+* [Conversations and user data cache](#conversations-and-user-data-cache)
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
@@ -60,7 +60,7 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-Asynchronous http requests are just one feature that [ReactPHP]() brings to the table. With its event-driven
+Asynchronous http requests are just one feature that [ReactPHP](https://reactphp.org/) brings to the table. With its event-driven
 non-blocking I/O model ReactPHP can drastically boost your bot performance.
 
 #### Middleware chain
@@ -277,7 +277,7 @@ time you need info about the api.
 You interact with Telegram Api either through the ```Context``` object or the ```Telegram``` object provided by
 ```$bot->getTelegram()```.
 
-Since Zanzara is based on [ReactPHP]() the http requests are made with an asynchronous [http client](https://github.com/clue/reactphp-buzz).
+Since Zanzara is based on [ReactPHP](https://reactphp.org/) the http requests are made with an asynchronous [http client](https://github.com/clue/reactphp-buzz).
 
 Each method returns a ```PromiseInterface```. On success the promise returns the object declared as return type
 of the method, an ```TelegramException``` otherwise. Here an example with ```sendMessage()```:
@@ -498,41 +498,76 @@ $bot->middleware($m);
 ```
 Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share data between middleware.
 
-# Conversations
-We need a way to handle the state in a persistent way across "sessions". In the config with the setCache method you can
-pass a cache implementation that follow [react php cache interface](https://github.com/reactphp/cache).
-By default Zanzara use the ArrayCache implementation
-
-In this example without config, by default zanzara start in polling mode with ArrayCache as cache.
+# Conversations and user data cache
+Sometimes you need to send a series of chained messages to a user and save his answers, actually a  ```conversation```.  
+In this example we ask the user his name and age to, hypothetically, save them on MySql:
 ```php
-$bot = new Zanzara( $_ENV['BOT_KEY']);
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand("start", function (Context $ctx) {
-    $ctx->sendMessage("Hi, what's your name?");
+    $ctx->sendMessage("Hi, what's your name?"); 
     $ctx->nextStep("checkName");
 });
 
 function checkName(Context $ctx)
 {
-    $ctx->sendMessage("{$ctx->getMessage()->getText()}, what is your age?");
+    $name = $ctx->getMessage()->getText();
+    $ctx->setUserData('name', $name);
+    $ctx->sendMessage("Hi $name, what is your age?");
     $ctx->nextStep("checkAge");
 }
 
 function checkAge(Context $ctx)
 {
-    if (ctype_digit($ctx->getMessage()->getText())) {
+    $age = $ctx->getMessage()->getText();
+    if (ctype_digit($age)) {
+        $name = $ctx->getUserDataItem('name');
+        // ... save user data on MySql
         $ctx->sendMessage("Ok perfect, bye");
-        $ctx->endConversation(); //Must be used, this method clean the state for this conversation
+        $ctx->endConversation(); // clean the state for this conversation
     } else {
         $ctx->sendMessage("Must be a number, retry");
-        $ctx->redoStep(); //can be omitted used only for readable purpose
     }
 }
 
-$bot->onCommand("help", function (Context $ctx) {
-    $ctx->sendMessage("Lancia /start per iniziare");
-});
+$bot->run();
+```
+As you've seen, you use the ```nextStep()``` method to declare the next function to be executed when the user will send a new
+message and ```endConversation()``` when your conversation is over.
 
+To persist data between messages you can use this methods:
+
+| Method | Parameters | Description |
+| --- | --- | --- |
+| ```setChatData``` | ```$key```: string<br>```$data```: any | Sets an item for the chat-related data |
+| ```getChatData``` | | Returns all the chat-related data |
+| ```getChatDataItem``` | ```$key```: string | Gets an item of the chat-related data |
+| ```deleteChatDataItem``` | ```$key```: string | Deletes an item from the chat-related data |
+| ```deleteChatData``` | | Deletes all chat-related data |
+| ```setUserData``` | ```$key```: string<br>```$data```: any | Sets an item for the user-related data |
+| ```getUserData``` | | Returns all the user-related data |
+| ```getUserDataItem``` | ```$key```: string | Gets an item of the user-related data |
+| ```deleteUserDataItem``` | ```$key```: string | Deletes an item from the user-related data |
+| ```deleteUserData``` | | Deletes all user-related data |
+| ```setGlobalData``` | ```$key```: string<br>```$data```: any | Sets an item for the global data |
+| ```getGlobalData``` | | Returns all the global data |
+| ```getGlobalDataItem``` | ```$key```: string | Gets an item of the global data |
+| ```deleteGlobalDataItem``` | ```$key```: string | Deletes an item from the global data |
+| ```deleteGlobalData``` | | Deletes all global data |
+| ```wipeCache``` | | Deletes all cache data |
+
+By default to persist these data a ```in-memory array``` [cache](https://github.com/reactphp/cache) implementation is
+used. You can change the cache implementation (redis, filesystem, etc.) just by specifying it in Zanzara ```Config```:
+```php
+<?php
+
+$config = new Config();
+$cache = // my cache
+$config->setCache($cache);
+
+$bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 
 $bot->run();
 ```
