@@ -4,7 +4,7 @@
 * [Update object](#update-object)
 * [Telegram Api methods](#telegram-api-methods)
 * [Middleware](#middleware)
-* [Conversations](#conversations)
+* [Conversations](#conversations-and-user-data-cache)
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
