@@ -703,7 +703,7 @@ Zanzara will take care of the token check, just enable it:
 
 $config = new Config();
 $config->setUpdateMode(Config::WEBHOOK_MODE); // or Config::REACTPHP_WEBHOOK_MODE
-$config->setWebhookTokenCheck(true);
+$config->enableWebhookTokenCheck(true);
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
