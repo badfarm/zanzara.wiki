@@ -546,16 +546,19 @@ To persist data between messages you can use this methods:
 | ```getChatDataItem``` | ```$key```: string | Gets an item of the chat-related data |
 | ```deleteChatDataItem``` | ```$key```: string | Deletes an item from the chat-related data |
 | ```deleteChatData``` | | Deletes all chat-related data |
+| ```appendChatData``` | ```$key```: string<br>```$data```: any | Append data to an existing chat cache item |
 | ```setUserData``` | ```$key```: string<br>```$data```: any | Sets an item for the user-related data |
 | ```getUserData``` | | Returns all the user-related data |
 | ```getUserDataItem``` | ```$key```: string | Gets an item of the user-related data |
 | ```deleteUserDataItem``` | ```$key```: string | Deletes an item from the user-related data |
 | ```deleteUserData``` | | Deletes all user-related data |
+| ```appendUserData``` | ```$key```: string<br>```$data```: any | Append data to an existing user cache item |
 | ```setGlobalData``` | ```$key```: string<br>```$data```: any | Sets an item for the global data |
 | ```getGlobalData``` | | Returns all the global data |
 | ```getGlobalDataItem``` | ```$key```: string | Gets an item of the global data |
 | ```deleteGlobalDataItem``` | ```$key```: string | Deletes an item from the global data |
 | ```deleteGlobalData``` | | Deletes all global data |
+| ```appendGlobalData``` | ```$key```: string<br>```$data```: any | Append data to an existing global cache item |
 | ```wipeCache``` | | Deletes all cache data |
 
 By default to persist these data a ```in-memory array``` [cache](https://github.com/reactphp/cache) implementation is
