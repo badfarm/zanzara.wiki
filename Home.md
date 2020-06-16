@@ -541,34 +541,37 @@ To persist data between messages you can use this methods:
 
 | Method | Parameters | Description |
 | --- | --- | --- |
-| ```setChatData``` | ```$key```: string<br>```$data```: any | Sets an item for the chat-related data |
+| ```setChatData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the chat-related data |
 | ```getChatData``` | | Returns all the chat-related data |
 | ```getChatDataItem``` | ```$key```: string | Gets an item of the chat-related data |
 | ```deleteChatDataItem``` | ```$key```: string | Deletes an item from the chat-related data |
 | ```deleteChatData``` | | Deletes all chat-related data |
-| ```appendChatData``` | ```$key```: string<br>```$data```: any | Append data to an existing chat cache item |
-| ```setUserData``` | ```$key```: string<br>```$data```: any | Sets an item for the user-related data |
+| ```appendChatData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing chat cache item |
+| ```setUserData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the user-related data |
 | ```getUserData``` | | Returns all the user-related data |
 | ```getUserDataItem``` | ```$key```: string | Gets an item of the user-related data |
 | ```deleteUserDataItem``` | ```$key```: string | Deletes an item from the user-related data |
 | ```deleteUserData``` | | Deletes all user-related data |
-| ```appendUserData``` | ```$key```: string<br>```$data```: any | Append data to an existing user cache item |
-| ```setGlobalData``` | ```$key```: string<br>```$data```: any | Sets an item for the global data |
+| ```appendUserData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing user cache item |
+| ```setGlobalData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the global data |
 | ```getGlobalData``` | | Returns all the global data |
 | ```getGlobalDataItem``` | ```$key```: string | Gets an item of the global data |
 | ```deleteGlobalDataItem``` | ```$key```: string | Deletes an item from the global data |
 | ```deleteGlobalData``` | | Deletes all global data |
-| ```appendGlobalData``` | ```$key```: string<br>```$data```: any | Append data to an existing global cache item |
+| ```appendGlobalData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing global cache item |
 | ```wipeCache``` | | Deletes all cache data |
 
-By default to persist these data a ```in-memory array``` [cache](https://github.com/reactphp/cache) implementation is
-used. You can change the cache implementation (redis, filesystem, etc.) just by specifying it in Zanzara ```Config```:
+By default to persist these data we use a ```in-memory array``` [cache](https://github.com/reactphp/cache)
+implementation with a cache timeout of 180 seconds.  
+You can change the cache implementation (redis, filesystem, etc.) and the default timeout just by specifying them in
+Zanzara ```Config```:
 ```php
 <?php
 
 $config = new Config();
 $cache = // my cache
 $config->setCache($cache);
+$config->setCacheTtl(240);
 
 $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 
