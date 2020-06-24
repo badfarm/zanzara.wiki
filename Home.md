@@ -9,7 +9,7 @@ Sections:
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
-* [FAQ](#faq)
+* [Made with Zanzara](#made-with-zanzara)
 
 # Why Zanzara?
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
@@ -716,7 +716,5 @@ $bot = new Zanzara($_ENV['BOT_TOKEN']);
 $bot->run();
 ```
 
-# FAQ
-#### Where is the ReactPHP loop?
-The [ReactPHP](https://reactphp.org/) loop is managed by the Framework. You don't need to create and run it.
-If you really want to access the loop just call the ```$bot->getLoop()``` method.
+# Made with Zanzara
+* [@stargazers_bot](https://t.me/stargazers_bot) Bot that notifies you when someone stars your github project. [Source code](https://github.com/badfarm/stargazers-bot)
