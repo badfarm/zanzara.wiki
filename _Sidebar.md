@@ -8,4 +8,5 @@
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
-* [Made with Zanzara](#made-with-zanzara)
+* [Examples](#examples)
+* [Built with Zanzara](#built-with-zanzara)
