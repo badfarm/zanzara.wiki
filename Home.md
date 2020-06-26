@@ -5,16 +5,18 @@ Sections:
 * [Update object](#update-object)
 * [Telegram Api methods](#telegram-api-methods)
 * [Middleware](#middleware)
-* [Conversations and user data cache](#conversations-and-user-data-cache)
+* [Conversations](#conversations)
+* [Session](#session)
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
-* [Made with Zanzara](#made-with-zanzara)
+* [Examples](#examples)
+* [Built with Zanzara](#built-with-zanzara)
 
 # Why Zanzara?
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
 
-#### Easy
+#### Polling support
 We (developers) get annoyed easily, so if we are gonna make a Telegram Bot we want a working 
 environment set up ```as soon as possible```. Unlike other libraries that require you to configure a database and mess
 up with webhooks/https-server/cron-job, you can copy-paste the following snippet and it just works:
@@ -24,7 +26,7 @@ up with webhooks/https-server/cron-job, you can copy-paste the following snippet
 use Zanzara\Zanzara;
 use Zanzara\Context;
 
-require __DIR__ . '/../autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
@@ -35,7 +37,8 @@ $bot->onCommand('start', function (Context $ctx) {
 $bot->run();
 ```
 Thanks to [ReactPHP](https://reactphp.org/), we can have a long-running process that
-[pulls](https://core.telegram.org/bots/api#getupdates) updates from Telegram servers.
+[pulls](https://core.telegram.org/bots/api#getupdates) updates from Telegram servers (```polling``` mode). This cannot
+be achieved with ```traditional``` PHP.
 
 #### Asynchronous
 Your bot interacts with Telegram through http requests, ```a lot of http requests```. Why wait for a message to
@@ -105,7 +108,8 @@ $bot->run();
 More on [Bulk messaging](#bulk-messaging) section.
 
 #### And other features like:
-* [Conversations and user data cache](#conversations-and-user-data-cache)
+* [Conversations](#conversations)
+* [Session](#session)
 
 # Get started
 #### What is Zanzara?
@@ -140,13 +144,12 @@ First thing to do is to instantiate the Zanzara class (ensure to have included t
 ```php
 <?php
 
-require __DIR__ . '/../autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 ```
 Its constructor takes one mandatory parameter: your bot ```token```. We strongly encourage you to put it in an external
-```.env``` file and include it through [dotenv](https://github.com/vlucas/phpdotenv) libraries. We will discuss other
-parameters along the next sections.
+```.env``` file and include it through [dotenv](https://github.com/vlucas/phpdotenv) libraries.
 > Note: by default Zanzara starts in [polling](https://core.telegram.org/bots/api#getupdates) mode. To use webhooks
 > see [Polling or Webhook](#polling-or-webhook).
 
@@ -164,6 +167,8 @@ $bot->onCommand('start', function (Context $ctx) {
 ```
 
 You can find the complete list of listener methods in [Update listeners](#update-listeners) section.
+
+[Here](#examples) for more examples.
 
 #### The Context object
 As you have seen, each listener method takes a ```callback``` function as parameter. The callback must always
@@ -498,7 +503,7 @@ $bot->middleware($m);
 ```
 Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share data between middleware.
 
-# Conversations and user data cache
+# Conversations
 Sometimes you need to send a series of chained messages to a user and save his answers, actually a  ```conversation```.  
 In this example we ask the user his name and age to, hypothetically, save them on MySql:
 ```php
@@ -523,10 +528,11 @@ function checkAge(Context $ctx)
 {
     $age = $ctx->getMessage()->getText();
     if (ctype_digit($age)) {
-        $name = $ctx->getUserDataItem('name');
-        // ... save user data on MySql
-        $ctx->sendMessage("Ok perfect, bye");
-        $ctx->endConversation(); // clean the state for this conversation
+        $ctx->getUserDataItem('name')->then(function ($name) use ($ctx) {
+            // ... save user data on MySql
+            $ctx->sendMessage("Ok $name perfect, bye");
+            $ctx->endConversation(); // clean the state for this conversation
+        });
     } else {
         $ctx->sendMessage("Must be a number, retry");
     }
@@ -537,7 +543,10 @@ $bot->run();
 As you've seen, you use the ```nextStep()``` method to declare the next function to be executed when the user will send a new
 message and ```endConversation()``` when your conversation is over.
 
-To persist data between messages you can use this methods:
+# Session
+Sometimes you need to persist data between requests, we provide some methods to do that:
+
+> Note: this feature doesn't require a database.
 
 | Method | Parameters | Description |
 | --- | --- | --- |
@@ -560,6 +569,15 @@ To persist data between messages you can use this methods:
 | ```deleteGlobalData``` | | Deletes all global data |
 | ```appendGlobalData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing global cache item |
 | ```wipeCache``` | | Deletes all cache data |
+
+You can save ```whatever``` you want in the cache: strings, arrays, objects, etc.
+
+All these methods return a ReactPHP ```promise```, for example to retrieve an item from the cache you do:
+```php
+$ctx->getUserDataItem('key')->then(function ($value) {
+    
+});
+```
 
 By default to persist these data we use a ```in-memory array``` [cache](https://github.com/reactphp/cache)
 implementation with a cache timeout of 180 seconds.  
@@ -682,10 +700,9 @@ webserver:
 ```php
 <?php
 
-use Zanzara\Telegram\Type\Response\TelegramException;
 use Zanzara\Zanzara;
 
-require __DIR__ . '/../autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 $telegram = $bot->getTelegram();
@@ -716,5 +733,9 @@ $bot = new Zanzara($_ENV['BOT_TOKEN']);
 $bot->run();
 ```
 
-# Made with Zanzara
+# Examples
+We have a dedicated [repository](https://github.com/badfarm/zanzara-examples) with most common Telegram Bot use-cases
+built with Zanzara.
+
+# Built with Zanzara
 * [@stargazers_bot](https://t.me/stargazers_bot) Bot that notifies you when someone stars your github project. [Source code](https://github.com/badfarm/stargazers-bot)
