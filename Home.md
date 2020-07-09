@@ -734,8 +734,168 @@ $bot->run();
 ```
 
 # Examples
-We have a dedicated [repository](https://github.com/badfarm/zanzara-examples) with most common Telegram Bot use-cases
-built with Zanzara.
+#### Command
+```php
+<?php
+
+use Zanzara\Context;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$bot = new Zanzara("YOUR-BOT-TOKEN");
+
+$bot->onCommand('start', function (Context $ctx) {
+    $firstName = $ctx->getEffectiveUser()->getFirstName();
+    $ctx->sendMessage("Hi $firstName, I'm replying to /start command");
+});
+
+$bot->run();
+```
+
+#### InlineKeyboard
+```php
+<?php
+
+use Zanzara\Context;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$bot = new Zanzara("YOUR-BOT-TOKEN");
+
+$bot->onCommand('start', function (Context $ctx) {
+    $kb = ['reply_markup' =>
+        ['inline_keyboard' => [[
+            ['callback_data' => 'one', 'text' => 'Button One'],
+            ['callback_data' => 'two', 'text' => 'Button Two']
+        ]], 'resize_keyboard' => true]
+    ];
+    $ctx->sendMessage("I'm replying to /start command with an inline keyboard", $kb);
+});
+
+// reply to a generic callback query
+$bot->onCbQuery(function (Context $ctx) {
+    $ctx->sendMessage("You clicked 'Button one' or 'Button two'");
+    $ctx->answerCallbackQuery();
+});
+
+// reply only to callback queries that have 'one' as 'callback_data'
+$bot->onCbQueryData(['one'], function (Context $ctx) {
+    $ctx->sendMessage("You clicked 'Button one'");
+    $ctx->answerCallbackQuery();
+});
+
+// reply only to callback queries that have 'two' as 'callback_data'
+$bot->onCbQueryData(['two'], function (Context $ctx) {
+    $ctx->sendMessage("You clicked 'Button two'");
+    $ctx->answerCallbackQuery();
+});
+
+$bot->run();
+```
+
+#### Keyboard
+```php
+<?php
+
+use Zanzara\Context;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$bot = new Zanzara("YOUR-BOT-TOKEN");
+
+$bot->onCommand('start', function (Context $ctx) {
+    $kb = ['reply_markup' =>
+        ['keyboard' => [[
+            ['text' => 'Button One'],
+            ['text' => 'Button Two']
+        ]], 'resize_keyboard' => true]
+    ];
+    $ctx->sendMessage("I'm replying to /start command with a keyboard", $kb);
+});
+
+$bot->onText('Button One', function (Context $ctx) {
+    $ctx->sendMessage("You clicked 'Button one'");
+});
+
+$bot->onText('Button Two', function (Context $ctx) {
+    $ctx->sendMessage("You clicked 'Button two'");
+});
+
+$bot->run();
+```
+
+#### Sessions
+```php
+<?php
+
+use Zanzara\Context;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$bot = new Zanzara("YOUR-BOT-TOKEN");
+
+$bot->onCommand('start', function (Context $ctx) {
+    $ctx->nextStep('askName');
+    $ctx->sendMessage("What's your name?");
+});
+
+function askName(Context $ctx)
+{
+    $name = $ctx->getMessage()->getText();
+    $ctx->setUserData('name', $name); // save name in cache
+    $ctx->nextStep('askAge');
+    $ctx->sendMessage("Hi $name, what a wonderful name! What's your age?");
+}
+
+function askAge(Context $ctx)
+{
+    // retrieve name from cache
+    $ctx->getUserDataItem('name')->then(function ($name) use ($ctx) {
+        $age = $ctx->getMessage()->getText();
+        $ctx->sendMessage("$age ?! Dear $name, you are too old for me! Bye bye!");
+        $ctx->endConversation();
+    });
+}
+
+$bot->run();
+```
+
+#### Conversation
+```php
+<?php
+
+use Zanzara\Context;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$bot = new Zanzara("YOUR-BOT-TOKEN");
+
+$bot->onCommand('start', function (Context $ctx) {
+    $ctx->nextStep('askName');
+    $ctx->sendMessage("What's your name?");
+});
+
+function askName(Context $ctx)
+{
+    $name = $ctx->getMessage()->getText();
+    $ctx->nextStep('askAge');
+    $ctx->sendMessage("Hi $name, what a wonderful name! What's your age?");
+}
+
+function askAge(Context $ctx)
+{
+    $age = $ctx->getMessage()->getText();
+    $ctx->sendMessage("$age ?! You are too old for me! Bye bye!");
+    $ctx->endConversation();
+}
+
+$bot->run();
+```
 
 # Built with Zanzara
 * [@stargazers_bot](https://t.me/stargazers_bot) Bot that notifies you when someone stars your github project. [Source code](https://github.com/badfarm/stargazers-bot)
