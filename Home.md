@@ -353,7 +353,7 @@ $bot->run();
 ```
 By default the file reading operation is ```synchronous```. This means that the loop is blocked until the whole file
 is read.  
-If you want make it asynchronous you can switch to [ReactPHP FileSystem](https://github.com/reactphp/filesystem):
+If you want it to be asynchronous you can switch to [ReactPHP FileSystem](https://github.com/reactphp/filesystem):
 ```php
 <?php
 
