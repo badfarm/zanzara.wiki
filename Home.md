@@ -129,16 +129,6 @@ You install Zanzara through ```composer``` as follows:
 composer require badfarm/zanzara
 ```
 
-#### Skeleton
-We prepared a [skeleton](https://github.com/badfarm/zanzara-skeleton) project that helps you to start with Zanzara. If you would like to use it run:
-```
-composer create-project badfarm/zanzara-skeleton [bot-dir] "0.1.0"
-```
-To run the project just execute:
-```
-composer start
-```
-
 #### Zanzara class
 First thing to do is to instantiate the Zanzara class (ensure to have included the ```autoload.php``` file):
 ```php
