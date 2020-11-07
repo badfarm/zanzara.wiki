@@ -10,6 +10,7 @@ Sections:
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
+* [Using a Local Bot API Server](#using-a-local-bot-api-server)
 * [Examples](#examples)
 * [Built with Zanzara](#built-with-zanzara)
 
@@ -17,7 +18,7 @@ Sections:
 There is plenty of PHP libraries which help you write Telegram bots, so why should you use Zanzara?
 
 #### Polling support
-We (developers) get annoyed easily, so if we are gonna make a Telegram Bot we want a working 
+We (developers) get annoyed easily, so if we are gonna make a Telegram Bot we want a working
 environment set up ```as soon as possible```. Unlike other libraries that require you to configure a database and mess
 up with webhooks/https-server/cron-job, you can copy-paste the following snippet and it just works:
 ```php
@@ -67,7 +68,7 @@ Asynchronous http requests are just one feature that [ReactPHP](https://reactphp
 non-blocking I/O model ReactPHP can drastically boost your bot performance.
 
 #### Middleware chain
-Usually web applications delegate operations like authorization and internalization checks to ```middleware```. 
+Usually web applications delegate operations like authorization and internalization checks to ```middleware```.
 [ExpressJS](https://expressjs.com/en/guide/using-middleware.html) provides it,
 [Laravel](https://laravel.com/docs/7.x/middleware) provides it, ```Zanzara``` provides it. Here a simple example:
 ```php
@@ -115,7 +116,7 @@ More on [Bulk messaging](#bulk-messaging) section.
 #### What is Zanzara?
 Zanzara is a framework to build asynchronous Telegram bots in PHP.
 We suppose you're already familiar with [Telegram](https://core.telegram.org/bots) bots, PHP,
-[Composer](https://getcomposer.org/) and that you've at least heard of [ReactPHP](https://reactphp.org/).  
+[Composer](https://getcomposer.org/) and that you've at least heard of [ReactPHP](https://reactphp.org/).
 
 #### Requirements
 Just make sure to have PHP (>= 7.2) and [Composer](https://getcomposer.org/) installed on your machine.
@@ -144,7 +145,7 @@ Its constructor takes one mandatory parameter: your bot ```token```. We strongly
 > see [Polling or Webhook](#polling-or-webhook).
 
 #### Listen for updates
-Next thing to do is to tell the Framework that we want to listen for Telegram updates.  
+Next thing to do is to tell the Framework that we want to listen for Telegram updates.
 For example, to listen for the ```/start``` command:
 ```php
 <?php
@@ -218,7 +219,7 @@ Here the listener methods for Telegram updates based on the type:
 | onEditedChannelPost | ```$callback```: callable | Listen for an edited channel post |
 | onUpdate | ```$callback```: callable | Listen for a generic update |
 
-Methods that take just a callable as parameter can be called more than once and ```every callback``` will be executed.  
+Methods that take just a callable as parameter can be called more than once and ```every callback``` will be executed.
 Moreover, listener methods are not exclusive, so for example:
 
 ```php
@@ -239,7 +240,7 @@ $bot->run();
 In this case both ```onCommand``` and ```onUpdate``` callbacks will be executed.
 
 # Update object
-You access the Update object with ```$ctx->getUpdate()```. To make your code less cumbersome you can use the following 
+You access the Update object with ```$ctx->getUpdate()```. To make your code less cumbersome you can use the following
 ```Context```'s shortcut methods:
 
 | Method | Return type |
@@ -259,12 +260,12 @@ You access the Update object with ```$ctx->getUpdate()```. To make your code les
 | getEffectiveUser | [User](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/User.php) |
 | getEffectiveChat | [Chat](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) |
 
-> Note: ```$ctx->getEffectiveChat()``` and ```$ctx->getEffectiveUser()``` allow to get user info regardless of the 
+> Note: ```$ctx->getEffectiveChat()``` and ```$ctx->getEffectiveUser()``` allow to get user info regardless of the
 > update type. For example if the Update is a ```Message``` the getEffectiveUser() method will return the same value
 > of ```$ctx->getMessage()->getFrom()```. If, instead, the Update is a ```CallbackQuery``` the getEffectiveUser() method
 > will return the same value of ```$ctx->getCallbackQuery()->getFrom()```.
 
-All Update objects contain PHPDoc with the same info you find on the official 
+All Update objects contain PHPDoc with the same info you find on the official
 [Telegram Bot Api](https://core.telegram.org/bots/api#update), so you can avoid to jump between code and website any
 time you need info about the api.
 
@@ -342,7 +343,7 @@ $bot->onCommand("photo", function (Context $ctx) {
 $bot->run();
 ```
 By default the file reading operation is ```synchronous```. This means that the loop is blocked until the whole file
-is read.  
+is read.
 If you want it to be asynchronous you can switch to [ReactPHP FileSystem](https://github.com/reactphp/filesystem):
 ```php
 <?php
@@ -357,19 +358,23 @@ $bot->onCommand("photo", function (Context $ctx) {
 
 $bot->run();
 ```
-This way has only one drawback: currently it ```doesn't work``` on Windows machines, just on unix ones.  
+This way has only one drawback: currently it ```doesn't work``` on Windows machines, just on unix ones.
 We hope that the ReactPHP team stabilizes the library as soon as possible adding support for Windows, but if this isn't
 a problem for you, feel free to use it.
 
 #### Complete method list:
 | Method | Parameters | Return type | Documentation |
 | --- | --- | --- | --- |
+| logOut | | True | https://core.telegram.org/bots/api#logout
+| close | | True | https://core.telegram.org/bots/api#close
+| getMe | | [User](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/User.php) | https://core.telegram.org/bots/api#sendmessage
 | sendMessage | ```$text```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendmessage
 | sendBulkMessage | ```$chatIds```: array<br>```$text```: string<br>```$opt```: array | void | https://core.telegram.org/bots/api#sendmessage
 | setWebhook | ```$url```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setwebhook
 | getWebhookInfo |  | [WebhookInfo](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Webhook/WebhookInfo.php) | https://core.telegram.org/bots/api#getwebhookinfo
-| deleteWebhook |  | True | https://core.telegram.org/bots/api#deletewebhook
-| forwardMessage | ```$chat_id```: int<br>```$from_chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#forwardmessage
+| deleteWebhook | ```$opt```: array | True | https://core.telegram.org/bots/api#deletewebhook
+| forwardMessage | ```$chat_id```<br>```$from_chat_id```<br>```$message_id```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#forwardmessage
+| copyMessage | ```$chat_id```<br>```$from_chat_id```<br>```$message_id```<br>```$opt```: array | [MessageId](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/MessageId.php) | https://core.telegram.org/bots/api#copymessage
 | sendPhoto | ```$photo```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendphoto
 | sendAudio | ```$audio```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendaudio
 | sendDocument | ```$document```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddocument
@@ -386,52 +391,53 @@ a problem for you, feel free to use it.
 | sendPoll | ```$question```: string<br>```$options```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendpoll
 | sendDice | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#senddice
 | sendChatAction | ```$action```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#sendchataction
-| getUserProfilePhotos | ```$user_id```: int<br>```$opt```: array | [UserProfilePhotos](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/UserProfilePhotos.php) | https://core.telegram.org/bots/api#getuserprofilephotos
+| getUserProfilePhotos | ```$user_id```<br>```$opt```: array | [UserProfilePhotos](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/UserProfilePhotos.php) | https://core.telegram.org/bots/api#getuserprofilephotos
 | getFile | ```$file_id```: string<br>```$opt```: array | [File](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#getfile
-| kickChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#kickchatmember
-| unbanChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#unbanchatmember
-| restrictChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$permissions```<br>```$opt```: array | True | https://core.telegram.org/bots/api#restrictchatmember
-| promoteChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#promotechatmember
-| setChatAdministratorCustomTitle | ```$chat_id```: int<br>```$user_id```: int<br>```$custom_title```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatadministratorcustomtitle
-| setChatPermissions | ```$chat_id```: int<br>```$permissions```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatpermissions
-| exportChatInviteLink | ```$chat_id```: int<br>```$opt```: array | void | https://core.telegram.org/bots/api#exportchatinvitelink
-| setChatPhoto | ```$chat_id```: int<br>```$photo```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatphoto
-| deleteChatPhoto | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletechatphoto
-| setChatTitle | ```$chat_id```: int<br>```$title```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchattitle
-| setChatDescription | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatdescription
-| pinChatMessage | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#pinchatmessage
-| unpinChatMessage | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#unpinchatmessage
-| leaveChat | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#leavechat
-| getChat | ```$chat_id```: int<br>```$opt```: array | [Chat](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) | https://core.telegram.org/bots/api#getchat
-| getChatAdministrators | ```$chat_id```: int<br>```$opt```: array | array of [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
-| getChatMembersCount | ```$chat_id```: int<br>```$opt```: array | void | https://core.telegram.org/bots/api#getchatmemberscount
-| getChatMember | ```$chat_id```: int<br>```$user_id```: int<br>```$opt```: array | [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatmember
-| setChatStickerSet | ```$chat_id```: int<br>```$sticker_set_name```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatstickerset
-| deleteChatStickerSet | ```$chat_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletechatstickerset
+| kickChatMember | ```$chat_id```<br>```$user_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#kickchatmember
+| unbanChatMember | ```$chat_id```<br>```$user_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#unbanchatmember
+| restrictChatMember | ```$chat_id```<br>```$user_id```<br>```$permissions```<br>```$opt```: array | True | https://core.telegram.org/bots/api#restrictchatmember
+| promoteChatMember | ```$chat_id```<br>```$user_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#promotechatmember
+| setChatAdministratorCustomTitle | ```$chat_id```<br>```$user_id```<br>```$custom_title```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatadministratorcustomtitle
+| setChatPermissions | ```$chat_id```<br>```$permissions```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatpermissions
+| exportChatInviteLink | ```$chat_id```<br>```$opt```: array | void | https://core.telegram.org/bots/api#exportchatinvitelink
+| setChatPhoto | ```$chat_id```<br>```$photo```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatphoto
+| deleteChatPhoto | ```$chat_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletechatphoto
+| setChatTitle | ```$chat_id```<br>```$title```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchattitle
+| setChatDescription | ```$chat_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatdescription
+| pinChatMessage | ```$chat_id```<br>```$message_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#pinchatmessage
+| unpinChatMessage | ```$chat_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#unpinchatmessage
+| unpinAllChatMessages | ```$opt```: array | True | https://core.telegram.org/bots/api#unpinallchatmessages
+| leaveChat | ```$chat_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#leavechat
+| getChat | ```$chat_id```<br>```$opt```: array | [Chat](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Chat.php) | https://core.telegram.org/bots/api#getchat
+| getChatAdministrators | ```$chat_id```<br>```$opt```: array | array of [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatadministrators
+| getChatMembersCount | ```$chat_id```<br>```$opt```: array | void | https://core.telegram.org/bots/api#getchatmemberscount
+| getChatMember | ```$chat_id```<br>```$user_id```<br>```$opt```: array | [ChatMember](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/ChatMember.php) | https://core.telegram.org/bots/api#getchatmember
+| setChatStickerSet | ```$chat_id```<br>```$sticker_set_name```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#setchatstickerset
+| deleteChatStickerSet | ```$chat_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletechatstickerset
 | answerCallbackQuery | ```$opt```: array | True | https://core.telegram.org/bots/api#answercallbackquery
 | setMyCommands | ```$commands```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setmycommands
 | editMessageText | ```$text```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagetext
 | editMessageCaption | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagecaption
 | editMessageMedia | ```$media```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagemedia
 | editMessageReplyMarkup | ```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#editmessagereplymarkup
-| stopPoll | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | [Poll](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) | https://core.telegram.org/bots/api#stoppoll
-| deleteMessage | ```$chat_id```: int<br>```$message_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletemessage
+| stopPoll | ```$chat_id```<br>```$message_id```<br>```$opt```: array | [Poll](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Poll/Poll.php) | https://core.telegram.org/bots/api#stoppoll
+| deleteMessage | ```$chat_id```<br>```$message_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletemessage
 | sendSticker | ```$sticker```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendsticker
 | getStickerSet | ```$name```: string<br>```$opt```: array | [StickerSet](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/StickerSet.php) | https://core.telegram.org/bots/api#getstickerset
-| uploadStickerFile | ```$user_id```: int<br>```$png_sticker```<br>```$opt```: array | [File](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#uploadstickerfile
-| createNewStickerSet | ```$user_id```: int<br>```$name```: string<br>```$title```: string<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#createnewstickerset
-| addStickerToSet | ```$user_id```: int<br>```$name```: string<br>```$png_sticker```<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#addstickertoset
+| uploadStickerFile | ```$user_id```<br>```$png_sticker```<br>```$opt```: array | [File](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/File/File.php) | https://core.telegram.org/bots/api#uploadstickerfile
+| createNewStickerSet | ```$user_id```<br>```$name```: string<br>```$title```: string<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#createnewstickerset
+| addStickerToSet | ```$user_id```<br>```$name```: string<br>```$png_sticker```<br>```$emojis```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#addstickertoset
 | setStickerPositionInSet | ```$sticker```: string<br>```$position```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#setstickerpositioninset
 | deleteStickerFromSet | ```$sticker```: string<br>```$opt```: array | True | https://core.telegram.org/bots/api#deletestickerfromset
-| setStickerSetThumb | ```$name```: string<br>```$user_id```: int<br>```$opt```: array | True | https://core.telegram.org/bots/api#setstickersetthumb
+| setStickerSetThumb | ```$name```: string<br>```$user_id```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setstickersetthumb
 | answerInlineQuery | ```$results```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answerinlinequery
 | sendInvoice | ```$title```: string<br>```$description```: string<br>```$payload```: string<br>```$provider_token```: string<br>```$start_parameter```: string<br>```$currency```: string<br>```$prices```<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendinvoice
 | answerShippingQuery | ```$ok```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answershippingquery
 | answerPreCheckoutQuery | ```$ok```<br>```$opt```: array | True | https://core.telegram.org/bots/api#answerprecheckoutquery
-| setPassportDataErrors | ```$user_id```: int<br>```$errors```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setpassportdataerrors
+| setPassportDataErrors | ```$user_id```<br>```$errors```<br>```$opt```: array | True | https://core.telegram.org/bots/api#setpassportdataerrors
 | sendGame | ```$game_short_name```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendgame
-| setGameScore | ```$user_id```: int<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
-| getGameHighScores | ```$user_id```: int<br>```$opt```: array | array of [GameHighScore](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
+| setGameScore | ```$user_id```<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
+| getGameHighScores | ```$user_id```<br>```$opt```: array | array of [GameHighScore](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
 
 # Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
@@ -494,7 +500,7 @@ $bot->middleware($m);
 Use ```get($key)``` and ```set($key, $value)``` methods of **Context** to share data between middleware.
 
 # Conversations
-Sometimes you need to send a series of chained messages to a user and save his answers, actually a  ```conversation```.  
+Sometimes you need to send a series of chained messages to a user and save his answers, actually a  ```conversation```.
 In this example we ask the user his name and age to, hypothetically, save them on MySql:
 ```php
 <?php
@@ -502,7 +508,7 @@ In this example we ask the user his name and age to, hypothetically, save them o
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand("start", function (Context $ctx) {
-    $ctx->sendMessage("Hi, what's your name?"); 
+    $ctx->sendMessage("Hi, what's your name?");
     $ctx->nextStep("checkName");
 });
 
@@ -565,12 +571,12 @@ You can save ```whatever``` you want in the cache: strings, arrays, objects, etc
 All these methods return a ReactPHP ```promise```, for example to retrieve an item from the cache you do:
 ```php
 $ctx->getUserDataItem('key')->then(function ($value) {
-    
+
 });
 ```
 
 By default to persist these data we use a ```in-memory array``` [cache](https://github.com/reactphp/cache)
-implementation with a cache timeout of 180 seconds.  
+implementation with a cache timeout of 180 seconds.
 You can change the cache implementation (redis, filesystem, etc.) and the default timeout just by specifying them in
 Zanzara ```Config```:
 ```php
@@ -645,7 +651,7 @@ $bot->run();
 # Polling or Webhook
 #### Polling
 By default Zanzara starts in ```polling``` mode. It is the best choice for most Telegram bots since it does not require
-a web server with https enabled.  
+a web server with https enabled.
 
 #### Webhook with ReactPHP http server
 If you want to switch to ```webhook``` mode you need to set up an http server. ReactPHP comes with a built-in
@@ -664,7 +670,7 @@ This way you have a http server listening for Telegram updates on ```localhost:8
 to be exposed under ```https``` protocol. To try webhook mode locally you can use something like
 [ngrok](https://ngrok.com/) in order to expose your local webserver to the internet. For ```production``` setup we
 suggest you to follow [ReactPHP](https://github.com/reactphp/http) and [Telegram](https://core.telegram.org/bots/webhooks)
-guides.  
+guides.
 Before you actually start to receive updates you need to [set your bot's webhook](#set-webhook).
 
 #### Webhook with other http servers
@@ -678,7 +684,7 @@ $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
 
 $bot->run();
 ```
-Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.  
+Again, for ```production``` setup we suggest you to follow [Telegram](https://core.telegram.org/bots/webhooks) guide.
 Before you actually start to receive updates you need to [set your bot's webhook](#set-webhook).
 > Note: using this mode you don't have features like [Conversations](#conversations) and [Session](#session) working out of the box, since by default they
 > are based on in-memory cache systems. Anyway, you can have them working just by relying on other cache
@@ -719,6 +725,32 @@ $config->setUpdateMode(Config::WEBHOOK_MODE); // or Config::REACTPHP_WEBHOOK_MOD
 $config->enableWebhookTokenCheck(true);
 
 $bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->run();
+```
+
+# Using a Local Bot API Server
+Starting from Telegram Bot Api **5.0** you can use a **local Api server**. Follow Telegram
+[guide](https://core.telegram.org/bots/api#using-a-local-bot-api-server) to configure it. Then, specify your server's
+url through the ```Config``` object:
+
+```php
+
+<?php
+
+use Zanzara\Context;
+use Zanzara\Config;
+use Zanzara\Zanzara;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$config = new Config();
+$config->setApiTelegramUrl('https://my-local-server.com');
+$bot = new Zanzara("YOUR-BOT-TOKEN", $config);
+
+$bot->onCommand('start', function (Context $ctx) {
+    // ...
+});
 
 $bot->run();
 ```
