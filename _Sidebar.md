@@ -9,5 +9,6 @@
 * [Bulk messaging](#bulk-messaging)
 * [Error Handling](#error-handling)
 * [Polling or Webhook](#polling-or-webhook)
+* [Using a Local Bot API Server](#using-a-local-bot-api-server)
 * [Examples](#examples)
 * [Built with Zanzara](#built-with-zanzara)
