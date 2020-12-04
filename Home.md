@@ -218,6 +218,8 @@ Here the listener methods for Telegram updates based on the type:
 | onChosenInlineResult | ```$callback```: callable | Listen for a chosen inline result |
 | onChannelPost | ```$callback```: callable | Listen for a channel post |
 | onEditedChannelPost | ```$callback```: callable | Listen for an edited channel post |
+| onPoll | ```$callback```: callable | Listen for a poll |
+| onPollAnswer | ```$callback```: callable | Listen for a poll answer |
 | onUpdate | ```$callback```: callable | Listen for a generic update |
 
 Methods that take just a callable as parameter can be called more than once and ```every callback``` will be executed.
