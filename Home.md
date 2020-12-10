@@ -158,6 +158,23 @@ $bot->onCommand('start', function (Context $ctx) {
 });
 ```
 
+If you prefer, you may define callbacks as ```[class, method]``` and **Zanzara** takes care of
+instantiating the class and calling the method:
+
+```php
+<?php
+
+class MyCommandsHandler {
+    public function start(Context $ctx) {
+        $ctx->sendMessage('Hi');
+    }
+}
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', [MyCommandsHandler::class, 'start']);
+```
+
 You can find the complete list of listener methods in [Update listeners](#update-listeners) section.
 
 [Here](#examples) for more examples.
@@ -186,23 +203,6 @@ $bot->onCbQuery(function (Context $ctx) {
     }
     $ctx->answerCallbackQuery();
 });
-```
-
-If you prefer, you may define callbacks as ```[class, method]``` and **Zanzara** takes care of
-instantiating the class and calling the method:
-
-```php
-<?php
-
-class MyCommandsHandler {
-    public function start(Context $ctx) {
-        $ctx->sendMessage('Hi');
-    }
-}
-
-$bot = new Zanzara($_ENV['BOT_TOKEN']);
-
-$bot->onCommand('start', [MyCommandsHandler::class, 'start']);
 ```
 
 For further info see [Update object](#update-object) and
