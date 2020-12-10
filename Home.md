@@ -120,7 +120,7 @@ We suppose you're already familiar with [Telegram](https://core.telegram.org/bot
 [Composer](https://getcomposer.org/) and that you've at least heard of [ReactPHP](https://reactphp.org/).
 
 #### Requirements
-Just make sure to have PHP (>= 7.2) and [Composer](https://getcomposer.org/) installed on your machine.
+Just make sure to have PHP (>= 7.3) and [Composer](https://getcomposer.org/) installed on your machine.
 > We suppose you've already created a Telegram Bot through [@BotFather](https://telegram.me/BotFather) and you have
 > a valid bot token. If not, please read the official Telegram
 > [documentation](https://core.telegram.org/bots#creating-a-new-bot) before continuing.
@@ -187,6 +187,24 @@ $bot->onCbQuery(function (Context $ctx) {
     $ctx->answerCallbackQuery();
 });
 ```
+
+If you prefer, you may define callbacks as ```[class, method]``` and **Zanzara** takes care of
+instantiating the class and calling the method:
+
+```php
+<?php
+
+class MyCommandsHandler {
+    public function start(Context $ctx) {
+        $ctx->sendMessage('Hi');
+    }
+}
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', [MyCommandsHandler::class, 'start']);
+```
+
 For further info see [Update object](#update-object) and
 [Telegram Api methods](#telegram-api-methods).
 
@@ -361,6 +379,9 @@ $bot->onCommand("photo", function (Context $ctx) {
 
 $bot->run();
 ```
+
+> Note: **react/filesystem** dependency is not present by default, install it through ```composer require react/filesystem```.
+
 This way has only one drawback: currently it ```doesn't work``` on Windows machines, just on unix ones.
 We hope that the ReactPHP team stabilizes the library as soon as possible adding support for Windows, but if this isn't
 a problem for you, feel free to use it.
