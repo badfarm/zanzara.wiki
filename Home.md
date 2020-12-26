@@ -1,6 +1,6 @@
 Sections:
 * [Why Zanzara?](#why-zanzara)
-* [Get started](#get-started)
+* [Getting started](#getting-started)
 * [Update listeners](#update-listeners)
 * [Update object](#update-object)
 * [Telegram Api methods](#telegram-api-methods)
@@ -113,7 +113,7 @@ More on [Bulk messaging](#bulk-messaging) section.
 * [Conversations](#conversations)
 * [Session](#session)
 
-# Get started
+# Getting started
 #### What is Zanzara?
 Zanzara is a framework to build asynchronous Telegram bots in PHP.
 We suppose you're already familiar with [Telegram](https://core.telegram.org/bots) bots, PHP,
@@ -158,23 +158,6 @@ $bot->onCommand('start', function (Context $ctx) {
 });
 ```
 
-If you prefer, you may define callbacks as ```[class, method]``` and **Zanzara** takes care of
-instantiating the class and calling the method:
-
-```php
-<?php
-
-class MyCommandsHandler {
-    public function start(Context $ctx) {
-        $ctx->sendMessage('Hi');
-    }
-}
-
-$bot = new Zanzara($_ENV['BOT_TOKEN']);
-
-$bot->onCommand('start', [MyCommandsHandler::class, 'start']);
-```
-
 You can find the complete list of listener methods in [Update listeners](#update-listeners) section.
 
 [Here](#examples) for more examples.
@@ -216,6 +199,36 @@ $bot->run();
 If everything is ok you should see such a ```Zanzara is listening...``` message.
 
 # Update listeners
+Listener methods allow you to listen for an update based on its type, for example to reply to the the ```/start``` you
+do:
+
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', function (Context $ctx) {
+
+});
+```
+
+If you prefer, you may define callbacks as ```[class, method]``` and **Zanzara** takes care of
+instantiating the class and calling the method:
+
+```php
+<?php
+
+class MyCommandsHandler {
+    public function start(Context $ctx) {
+        $ctx->sendMessage('Hi');
+    }
+}
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', [MyCommandsHandler::class, 'start']);
+```
+
 Here the listener methods for Telegram updates based on the type:
 
 | Method | Parameters | Description |
@@ -465,7 +478,7 @@ a problem for you, feel free to use it.
 
 # Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
-is processed. With Zanzara middleware can be implemented either as ```callable```:
+is processed. With Zanzara middleware can be implemented as ```callable```:
 ```php
 <?php
 
@@ -483,14 +496,16 @@ $bot->onCommand("start", function (Context $ctx) {
 
 $bot->run();
 ```
-or classes that implement a ```MiddlewareInterface``` which defines a ```handle(Context $ctx, $next)``` method:
+
+If you prefer, you may declare a middleware as array of ```[class, method]``` and Zanzara will take care of instantiating
+the class and invoking the method:
 
 ```php
 <?php
 
-class AuthMiddleware implements MiddlewareInterface
+class AuthMiddleware
 {
-    public function handle(Context $ctx, $next)
+    public function processUpdate(Context $ctx, $next)
     {
         // ... do something before
         $next($ctx);
@@ -502,10 +517,11 @@ $bot = new Zanzara($_ENV['BOT_TOKEN']);
 
 $bot->onCommand('start', function (Context $ctx) {
     $ctx->reply('Hello');
-})->middleware(new AuthMiddleware());
+})->middleware([AuthMiddleware::class, "processUpdate"]);
 
 $bot->run();
 ```
+
 In the above examples middleware are specific for a listener callback. You can make a middleware generic for every
 callback calling the ```middleware()``` method on ```Zanzara``` class:
 ```php
@@ -562,6 +578,60 @@ $bot->run();
 ```
 As you've seen, you use the ```nextStep()``` method to declare the next function to be executed when the user will send a new
 message and ```endConversation()``` when your conversation is over.
+
+The handler can also be provided as array of ```[class, method]``` and Zanzara will take care of instantiating the class
+and invoking the method:
+
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand("start", function (Context $ctx) {
+    $ctx->sendMessage("Hi, what's your name?");
+    $ctx->nextStep([MyConversationHandler::class, "checkName"]);
+});
+
+class MyConversationHandler {
+
+    function checkName(Context $ctx)
+    {
+        $name = $ctx->getMessage()->getText();
+        $ctx->setUserData('name', $name);
+        $ctx->sendMessage("Hi $name, what is your age?");
+        $ctx->nextStep("checkAge");
+    }
+
+}
+
+$bot->run();
+```
+
+By default if a listener is found the conversation is terminated and the listener callback is executed. So, for example
+if right in the middle of a conversation the user replies with the ```/start``` command the conversation is terminated,
+the next step function won't be executed and the ```/start``` command's callback will be executed instead. To change
+this behaviour set ```$skipListeners``` to true:
+
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand("start", function (Context $ctx) {
+    $ctx->sendMessage("Hi, what's your name?");
+    $ctx->nextStep("checkName", true); // $skipListeners is set to true
+});
+
+function checkName(Context $ctx)
+{
+    $name = $ctx->getMessage()->getText();
+    $ctx->setUserData('name', $name);
+    $ctx->sendMessage("Hi $name, what is your age?");
+    $ctx->nextStep("checkAge");
+}
+
+$bot->run();
+```
 
 # Session
 Sometimes you need to persist data between requests, we provide some methods to do that:
