@@ -1,5 +1,5 @@
 * [Why Zanzara?](#why-zanzara)
-* [Gettting started](#gettting-started)
+* [Getting started](#getting-started)
 * [Update listeners](#update-listeners)
 * [Update object](#update-object)
 * [Telegram Api methods](#telegram-api-methods)
