@@ -229,6 +229,29 @@ $bot = new Zanzara($_ENV['BOT_TOKEN']);
 $bot->onCommand('start', [MyCommandsHandler::class, 'start']);
 ```
 
+### Fallback listener
+If none of your listener matches the message sent by the user you can specify a fallback listener to be called  instead:
+
+```php
+<?php
+
+$bot->fallback(function(Context $ctx) {
+    $ctx->sendMessage('Available commands are /start, /join, /help');
+});
+```
+
+### Parameterized listeners
+Sometimes you may want to listen for updates based on parts of the text and get the variable part as parameter, for
+example:
+
+```php
+<?php
+
+$bot->onText('Hi {name}', function (Context $ctx, $name) {
+    echo $name;
+});
+```
+
 Here the listener methods for Telegram updates based on the type:
 
 | Method | Parameters | Description |
