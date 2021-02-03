@@ -755,12 +755,10 @@ If you want to perform further operations when errors happen, define a function 
 ```php
 <?php
 
-$config = new Config();
-$config->setErrorHandler(function ($e, Context $ctx) {
-    echo "Custom exception management";
-});
-
 $bot = new Zanzara($_ENV['BOT_TOKEN'], $config);
+
+$bot->onException(function(Context $ctx, $exception) {
+});
 
 $bot->run();
 ```
