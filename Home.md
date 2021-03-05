@@ -591,7 +591,7 @@ $bot->onCommand("start", function (Context $ctx) {
 function checkName(Context $ctx)
 {
     $name = $ctx->getMessage()->getText();
-    $ctx->setUserData('name', $name);
+    $ctx->setUserDataItem('name', $name);
     $ctx->sendMessage("Hi $name, what is your age?");
     $ctx->nextStep("checkAge");
 }
@@ -633,7 +633,7 @@ class MyConversationHandler {
     function checkName(Context $ctx)
     {
         $name = $ctx->getMessage()->getText();
-        $ctx->setUserData('name', $name);
+        $ctx->setUserDataItem('name', $name);
         $ctx->sendMessage("Hi $name, what is your age?");
         $ctx->nextStep("checkAge");
     }
@@ -661,7 +661,7 @@ $bot->onCommand("start", function (Context $ctx) {
 function checkName(Context $ctx)
 {
     $name = $ctx->getMessage()->getText();
-    $ctx->setUserData('name', $name);
+    $ctx->setUserDataItem('name', $name);
     $ctx->sendMessage("Hi $name, what is your age?");
     $ctx->nextStep("checkAge");
 }
@@ -1033,7 +1033,7 @@ $bot->onCommand('start', function (Context $ctx) {
 function askName(Context $ctx)
 {
     $name = $ctx->getMessage()->getText();
-    $ctx->setUserData('name', $name); // save name in cache
+    $ctx->setUserDataItem('name', $name); // save name in cache
     $ctx->nextStep('askAge');
     $ctx->sendMessage("Hi $name, what a wonderful name! What's your age?");
 }
