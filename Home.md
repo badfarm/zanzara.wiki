@@ -499,6 +499,19 @@ a problem for you, feel free to use it.
 | setGameScore | ```$user_id```<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
 | getGameHighScores | ```$user_id```<br>```$opt```: array | array of [GameHighScore](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
 
+#### Set timeout
+If your request takes too long you can specify a bigger timeout (default is 60 seconds):
+
+```php
+<?php
+
+$bot = new Zanzara($_ENV['BOT_TOKEN']);
+
+$bot->onCommand('start', function (Context $ctx) {
+    $ctx->sendMessage('Hello', ['request_timeout' => 120]);
+});
+```
+
 # Middleware
 Middleware is a core functionality for any application, it allows to perform actions before and after the request
 is processed. With Zanzara middleware can be implemented as ```callable```:
@@ -663,24 +676,15 @@ Sometimes you need to persist data between requests, we provide some methods to 
 
 | Method | Parameters | Description |
 | --- | --- | --- |
-| ```setChatData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the chat-related data |
-| ```getChatData``` | | Returns all the chat-related data |
+| ```setChatDataItem``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the chat-related data |
 | ```getChatDataItem``` | ```$key```: string | Gets an item of the chat-related data |
 | ```deleteChatDataItem``` | ```$key```: string | Deletes an item from the chat-related data |
-| ```deleteChatData``` | | Deletes all chat-related data |
-| ```appendChatData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing chat cache item |
-| ```setUserData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the user-related data |
-| ```getUserData``` | | Returns all the user-related data |
+| ```setUserDataItem``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the user-related data |
 | ```getUserDataItem``` | ```$key```: string | Gets an item of the user-related data |
 | ```deleteUserDataItem``` | ```$key```: string | Deletes an item from the user-related data |
-| ```deleteUserData``` | | Deletes all user-related data |
-| ```appendUserData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing user cache item |
-| ```setGlobalData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the global data |
-| ```getGlobalData``` | | Returns all the global data |
+| ```setGlobalDataItem``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Sets an item for the global data |
 | ```getGlobalDataItem``` | ```$key```: string | Gets an item of the global data |
 | ```deleteGlobalDataItem``` | ```$key```: string | Deletes an item from the global data |
-| ```deleteGlobalData``` | | Deletes all global data |
-| ```appendGlobalData``` | ```$key```: string<br>```$data```: any<br>```$ttl``` | Append data to an existing global cache item |
 | ```wipeCache``` | | Deletes all cache data |
 
 You can save ```whatever``` you want in the cache: strings, arrays, objects, etc.
