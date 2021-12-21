@@ -274,6 +274,7 @@ Here the listener methods for Telegram updates based on the type:
 | onEditedChannelPost | ```$callback```: callable | Listen for an edited channel post |
 | onPoll | ```$callback```: callable | Listen for a poll |
 | onPollAnswer | ```$callback```: callable | Listen for a poll answer |
+| onChatJoinRequest| ```$callback```: callable | Listen for a chat join request |
 | onUpdate | ```$callback```: callable | Listen for a generic update |
 
 Methods that take just a callable as parameter can be called more than once and ```every callback``` will be executed.
@@ -498,6 +499,10 @@ a problem for you, feel free to use it.
 | sendGame | ```$game_short_name```: string<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#sendgame
 | setGameScore | ```$user_id```<br>```$score```: int<br>```$opt```: array | [Message](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Message.php) | https://core.telegram.org/bots/api#setgamescore
 | getGameHighScores | ```$user_id```<br>```$opt```: array | array of [GameHighScore](https://github.com/badfarm/zanzara/blob/develop/src/Zanzara/Telegram/Type/Game/GameHighScore.php) | https://core.telegram.org/bots/api#getgamehighscores
+| approveChatJoinRequest | ```$chat_id```<br>```$user_id``` | True | https://core.telegram.org/bots/api#approvechatjoinrequest
+| declineChatJoinRequest | ```$chat_id```<br>```$user_id``` | True | https://core.telegram.org/bots/api#declineChatJoinRequest
+| banChatSenderChat | ```$chat_id```<br>```$sender_chat_id``` | True | https://core.telegram.org/bots/api#banChatSenderChat
+| unbanChatSenderChat | ```$chat_id```<br>```$sender_chat_id``` | True | https://core.telegram.org/bots/api#unbanChatSenderChat
 
 #### Set timeout
 If your request takes too long you can specify a bigger timeout (default is 60 seconds):
